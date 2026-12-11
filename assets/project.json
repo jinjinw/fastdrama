@@ -1,0 +1,298 @@
+{
+  "title": "FastDrama: Accelerating End-to-End Short-Drama Generation via Dependency-Aware Orchestration and Efficient Shot Inference Engine",
+  "authors": "",
+  "source_sha256": "c9f8a32af08215a74d5370dbff9fc1c26806f2b16ed6611fad2dc331cfe89e20",
+  "metrics": {
+    "overall": "9.90×",
+    "scheduling": "3.01×",
+    "inference": "9.96×",
+    "base_minutes": "125.8",
+    "fast_minutes": "12.7",
+    "base_time": "125m 48s",
+    "dag_time": "41m 51s",
+    "fast_time": "12m 42s"
+  },
+  "deployments": {
+    "source_report": "20261027_base50-parallel-ladder-v2-pdd8-sol-dag/reports/deployment_ladder.json",
+    "source_report_sha256": "594e7a368c7b2530f1fb1cfecf2e8e4b0b1e1b2330ff351753a9d897f8d4ff9a",
+    "shot_count": 21,
+    "frozen_plan_sha256": "f9124034ca2ffcb31114fbbcb3e2dab660cb471a712b2460b1b7b6d0829cf412",
+    "gpus": 8,
+    "workers": 1,
+    "tensor_parallel_degree": 1,
+    "ulysses_degree": 8,
+    "reference_short_edge": 1024,
+    "common_planning_seconds": 114.41316270828247,
+    "comparison": "Independent completed productions from the same accepted plan; timings include the same measured planning cost.",
+    "matched_shots": 19,
+    "excluded_first_request_clip_names": [
+      "001_shot_001.mp4",
+      "016_shot_016.mp4"
+    ],
+    "limitations": [
+      "One completed independent production per configuration, not repeated-run averages or a fixed-task replay.",
+      "Assets and media are independently generated; actual retries and external-service latency may differ.",
+      "End-to-end totals include startup, observed resource waits, retries and publication; per-shot inference excludes queueing and MP4 encoding.",
+      "Structural media validation does not establish perceptual quality equivalence.",
+      "Workflow factors A/B and B/C compose A/C; per-shot inference is a separate metric, not another workflow multiplier."
+    ],
+    "arms": {
+      "base_serial": {
+        "run_id": "20261026_current-vs-base50-serial-v1-base50-serial-clean-v2",
+        "production_seconds": 7434.057976961136,
+        "end_to_end_seconds": 7548.471139669418,
+        "matched_inference_mean_seconds": 87.07262602900032,
+        "matched_delivery_mean_seconds": 88.81251090483765,
+        "profile_timing_source": "reports/profile.json: jobs[0].started_at and rows segments",
+        "storyboard_complete_from_production_start_seconds": 4244.386802,
+        "first_shot_inference_from_production_start_seconds": 4430.099916,
+        "image_attempts": 52,
+        "storyboard_attempts": 34,
+        "body_inference_requests": 21
+      },
+      "base_dag": {
+        "run_id": "20261027_base50-parallel-ladder-v2-base50-dag",
+        "production_seconds": 2396.3951852321625,
+        "end_to_end_seconds": 2510.808347940445,
+        "matched_inference_mean_seconds": 87.61279966941679,
+        "matched_delivery_mean_seconds": 89.38645302879281,
+        "profile_timing_source": "reports/profile.json: jobs[0].started_at and rows segments",
+        "storyboard_complete_from_production_start_seconds": 448.996482,
+        "first_shot_inference_from_production_start_seconds": 235.201738,
+        "image_attempts": 57,
+        "storyboard_attempts": 38,
+        "body_inference_requests": 22
+      },
+      "pdd8_sol_dag": {
+        "run_id": "20261027_base50-parallel-ladder-v2-pdd8-sol-dag",
+        "production_seconds": 647.880072593689,
+        "end_to_end_seconds": 762.2932353019714,
+        "matched_inference_mean_seconds": 8.793100782130894,
+        "matched_delivery_mean_seconds": 10.59318538600775,
+        "image_attempts": 61,
+        "storyboard_attempts": 41,
+        "body_inference_requests": 23
+      }
+    }
+  },
+  "showcase": [
+    {
+      "id": "wedding-suit",
+      "run_id": "20261116_v233_actual_actions_frontend_family_01",
+      "title": "舍不得脱",
+      "title_en": "One More Minute in the Suit",
+      "genre": "Family",
+      "style": "Cinematic realism",
+      "description": "On the eve of his daughter's wedding, a father complains about his new suit—and finds every reason to keep wearing it.",
+      "request": "婚礼前夜，父亲试穿女儿给他买的新西装，嘴上嫌浪费，却迟迟不肯脱下来。",
+      "hero_shot": "shot_009",
+      "hero_source": "qa/clips/raw/shot_009.attempt_01.a18a365e2424.mp4",
+      "hero_order": 2,
+      "selection_basis": "Clear father–daughter relationship; stable identities and warm photographic rendering. Minor action repetition and room-layout variation remain."
+    },
+    {
+      "id": "the-kept-kite",
+      "run_id": "20261116_210340_ec906835_drama",
+      "title": "没飞起来的风筝",
+      "title_en": "The Kite That Never Flew",
+      "genre": "Family",
+      "style": "Clay animation",
+      "description": "A mother is ready to throw away a badly made kite. Her grown son remembers something more important than whether it ever flew.",
+      "request": "一位母亲搬家时发现儿子一直珍藏着她多年前做坏的一只风筝，两人因此谈起从未说清的往事。",
+      "hero_shot": "shot_012",
+      "hero_source": "qa/clips/raw/shot_012.attempt_01.00e9623b0d3c.mp4",
+      "hero_order": 0,
+      "selection_basis": "Understandable dialogue, tactile clay rendering and a readable shared action. Minor box-proportion and gesture continuity differences remain."
+    },
+    {
+      "id": "a-voice-from-before",
+      "run_id": "20261116_131634_e198c1f5_drama",
+      "title": "留声",
+      "title_en": "A Voice from Before",
+      "genre": "Fantasy",
+      "style": "Chinese ink animation",
+      "description": "An old radio carries a man's younger voice. He hopes it can help him leave his family a message he never found the words to say.",
+      "request": "一位老人发现家里的旧收音机偶尔能收到自己年轻时的声音，于是想借此给家人留下一句话。",
+      "hero_shot": "shot_010",
+      "hero_source": "qa/clips/raw/shot_010.attempt_01.747beb383572.mp4",
+      "hero_order": 1,
+      "selection_basis": "Distinctive ink-and-paper rendering and a coherent emotional premise. One shot has a stronger paper-white border."
+    },
+    {
+      "id": "noodles-before-the-train",
+      "run_id": "20261115_114334_59924b44_drama",
+      "title": "赶车的那碗面",
+      "title_en": "Noodles Before the Train",
+      "genre": "Comedy",
+      "style": "Illustrated realism",
+      "description": "An order mix-up would be a small problem—if the customer did not have a train to catch.",
+      "request": "面馆老板临时出门，儿子和店员忙中弄混了一份订单，顾客却正好着急赶火车。",
+      "selection_basis": "A simple, readable comic situation with stable main identities. Takeaway-container details vary in a few shots."
+    },
+    {
+      "id": "notes-on-the-night-shift",
+      "run_id": "20261115_183925_52a49c00_drama",
+      "title": "夜班纸条",
+      "title_en": "Notes on the Night Shift",
+      "genre": "Suspense",
+      "style": "Cinematic illustration",
+      "description": "Anonymous notes keep arriving at a late-night convenience store. The clerk decides to find out whether they are a threat or a warning.",
+      "request": "深夜便利店连续收到没有署名的纸条，店员决定弄清楚留纸条的人想告诉她什么。",
+      "selection_basis": "Readable notes, recognizable locations and a resolved suspense premise. A minor police-uniform detail changes."
+    }
+  ],
+  "system_comparison": {
+    "scope": "Pilot comparison of complete deployed systems on two shared story premises, not a frozen-workload or quality-matched comparison.",
+    "selection": "Both completed films in the latest two-story FastDrama cohort; matching first-pass baseline productions. No latency-based selection.",
+    "case_ids": [
+      "family_01",
+      "family_02"
+    ],
+    "timing": "Baselines: recorded native initial request to final publication after video-worker readiness. FastDrama: persisted first user message to completion of the native video-generation job. Internal retries remain included; resource or startup waits inside a native workflow are not subtracted.",
+    "inputs": "The shared story text is unchanged. FastDrama adds explicit photographic and clay-animation style instructions, respectively; baseline style defaults are retained.",
+    "configuration": "Eight GPUs and one video worker per system. Baselines use 50-step dense H3; ViMax uses FL2VA and ArcReel/VideoClaw use Ref2VA. FastDrama uses eight-step Ref2VA with no-sink Sol-Attn.",
+    "text_models": {
+      "baselines": "azure/openai/gpt-6-astra",
+      "FastDrama": "openai/openai/gpt-6.1-sol"
+    },
+    "fastdrama_config_sha256": "7634fc561c7082723d1e281bc338efb55fab87323d9e6dd0fc4065af8385d474",
+    "fastdrama_identical_production_source_files": 52,
+    "baseline_revisions": {
+      "vimax": "fd4b72e7731be6e5f88486206d25ea59849b0285",
+      "arcreel": "08ab3b32328bd24de9d5793296df32ed8dd6cb9f",
+      "videoclaw": "16c1ce0b553e30eff90ff1274e8a8a63c1d548a3"
+    },
+    "source_records_sha256": {
+      "benchmark/cases.json": "e66ea1ff404060336b36f15deed87f1abba752e98f2566abf1ef54f3884ba0b3",
+      "vimax/final_summary.json": "ef4a8c5464035bd518fd0a538d95180823769617ffc5eca602d74a9212a0da7b",
+      "arcreel/summary.json": "23cc89279c0f2e2dc70d3110beadc0faf0f2cf36ebedce6b7ce6ec97e74c5d07",
+      "videoclaw/final_summary.json": "50216bb90d9bfd903b1697e6e63e54381bcea7d443702f0337507dbc1c6b1457",
+      "vimax/protocol.json": "2709c6c213b448582c66f7d3aae69b25568a69135fa6392603058635001307e8",
+      "arcreel/protocol.json": "7ca904eaecb86d02977286de2d4fb567234f359600fc22f867171bbd4d554591",
+      "videoclaw/protocol.json": "a471409f8e08e6345bc7c6a99c8509f284289432b4819735f2a1403819b8da60",
+      "fastdrama/cohort/results.json": "8b964c952fc7d44a1c09747277d04d8477594db2205075e2895a9e5ed1f84185",
+      "fastdrama/cohort/protocol.json": "e24acc3f31c887120373e8eebe45a268324959602f4cd47d79825aa333c687e4",
+      "fastdrama/family_01/review.json": "85c2e697bc6a90c99e366cba7c9c73841c7b06abd7b3f89f5c316a10ea21fe90",
+      "fastdrama/family_01/protocol.json": "f8c7fa3417568b289117d898412dddf0bbbe8f766d74be2a7c20e4eb0ff215ef",
+      "fastdrama/family_01/profile.json": "1e9dce5145a6c59c015b607b464dc9ec98bccb2ad4f14dcc649653f37f0b7fa8",
+      "fastdrama/family_01/session.json": "d905a77f12f1c2c573aff90d69a4b215b12a244c532d6e3f8cb1dd6259980122",
+      "fastdrama/family_01/plan.json": "808cd5bc79342fbb30d5158ba1176ed1a0875c600c9d5b6b47c39ea748325d71",
+      "fastdrama/family_01/first_video_request.json": "e04318347e297b369319c9de7333822c4c32a36bc7b6234f664457c13f11b12f",
+      "fastdrama/family_02/review.json": "57ca23f2928b8872bf5e31e8e8955f0f49b5410ff26d7fea9cc98ce082110da3",
+      "fastdrama/family_02/protocol.json": "e24acc3f31c887120373e8eebe45a268324959602f4cd47d79825aa333c687e4",
+      "fastdrama/family_02/profile.json": "3d169a5200d580c5498de61736b3212e4c8b636a752d4eb69faaebd49eaa8836",
+      "fastdrama/family_02/session.json": "d55f92da75ae81901c34023ba9761b9ee0170ab2d393b5abf5fe8cd34627d570",
+      "fastdrama/family_02/plan.json": "cfd7f40b624b22d8e63e252cd56cea800deb260675218ff8d5dd230ad7ad8f4d",
+      "fastdrama/family_02/first_video_request.json": "2a0799186348e65d2363aa27b18390c3cddb53c4c1b2e8d2cd62a10422d24c69"
+    },
+    "methods": {
+      "ViMax": {
+        "cases": [
+          {
+            "case_id": "family_01",
+            "latency_seconds": 1324.7787313461304,
+            "output_duration_seconds": 129.54,
+            "video_sha256": "e9e8f1aa4647d049844af7758e3b4632a1db3fa38b96878c66b78f0705e54aea",
+            "first_pass_without_operator_resubmission": true
+          },
+          {
+            "case_id": "family_02",
+            "latency_seconds": 1091.335705280304,
+            "output_duration_seconds": 129.54,
+            "video_sha256": "0b3c68a970972c9754bf5f4e8182606c57a5f0d79e2593da0a93ed0feed4699b",
+            "first_pass_without_operator_resubmission": true
+          }
+        ],
+        "mean_latency_seconds": 1208.0572183132172,
+        "mean_output_duration_seconds": 129.54
+      },
+      "ArcReel": {
+        "cases": [
+          {
+            "case_id": "family_01",
+            "latency_seconds": 3811.3636903762817,
+            "output_duration_seconds": 121.5,
+            "video_sha256": "b1d4bf4331485ba9c54c0418b0dfbfd2cb8c98217053f01c9caac780cc0abe21",
+            "first_pass_without_operator_resubmission": true
+          },
+          {
+            "case_id": "family_02",
+            "latency_seconds": 4249.141164779663,
+            "output_duration_seconds": 127.2,
+            "video_sha256": "a827cdb8042a7130530522cd3add61e1536b629ac7c3962cde17a75a797f693c",
+            "first_pass_without_operator_resubmission": true
+          }
+        ],
+        "mean_latency_seconds": 4030.2524275779724,
+        "mean_output_duration_seconds": 124.35
+      },
+      "VideoClaw": {
+        "cases": [
+          {
+            "case_id": "family_01",
+            "latency_seconds": 2690.006620645523,
+            "output_duration_seconds": 154.39,
+            "video_sha256": "dacf1fec89a1d043e727b8d0165923ad80f8acefb85542894525b1feb6b679fc",
+            "first_pass_without_operator_resubmission": true
+          },
+          {
+            "case_id": "family_02",
+            "latency_seconds": 2930.3997778892517,
+            "output_duration_seconds": 145.68,
+            "video_sha256": "d8cfb62c94cdeaa5a50e27d90884e40acf7759289866148bc50742d13a854037",
+            "first_pass_without_operator_resubmission": true
+          }
+        ],
+        "mean_latency_seconds": 2810.2031992673874,
+        "mean_output_duration_seconds": 150.035
+      },
+      "FastDrama": {
+        "cases": [
+          {
+            "case_id": "family_01",
+            "latency_seconds": 1100.8051040172577,
+            "output_duration_seconds": 132.92,
+            "video_sha256": "ab8608e27b467307a8a576707c8e9d156df654bd433a6c7b144890ece4ff5c89",
+            "first_pass_without_operator_resubmission": true,
+            "run_id": "20261116_v233_actual_actions_frontend_family_01",
+            "shots": 13,
+            "shared_premise": "请创作一部约两分钟的中文短剧：婚礼前夜，父亲试穿女儿给他买的新西装，嘴上嫌浪费，却迟迟不肯脱下来。",
+            "actual_request": "请创作一部约两分钟的中文短剧：婚礼前夜，父亲试穿女儿给他买的新西装，嘴上嫌浪费，却迟迟不肯脱下来。画风采用写实电影摄影，自然家居光线，真人演员质感，全片一致。",
+            "initial_request_at": 1794889724.6043446,
+            "publication_at": 1794890825.4094486,
+            "added_visual_style_instruction": "画风采用写实电影摄影，自然家居光线，真人演员质感，全片一致。",
+            "retained_visual_warnings": [
+              "Shot1结束已经基本穿好外套，Shot2开头又表现整理、套袖，穿衣过程有轻微重复。",
+              "Shot10退镜时扩展出首帧未展示的卧室区域，行走镜头的房屋几何连续性仍不够稳定。"
+            ]
+          },
+          {
+            "case_id": "family_02",
+            "latency_seconds": 1061.1207866668701,
+            "output_duration_seconds": 128.0,
+            "video_sha256": "291b36b04c5f99e1895a0adf1a8d63161a5136062d872fc525676a4912551717",
+            "first_pass_without_operator_resubmission": true,
+            "run_id": "20261116_210340_ec906835_drama",
+            "shots": 14,
+            "shared_premise": "请创作一部约两分钟的中文短剧：一位母亲搬家时发现儿子一直珍藏着她多年前做坏的一只风筝，两人因此谈起从未说清的往事。",
+            "actual_request": "请创作一部约两分钟的中文短剧：一位母亲搬家时发现儿子一直珍藏着她多年前做坏的一只风筝，两人因此谈起从未说清的往事。画风采用手工黏土定格动画，可见细腻捏塑肌理，全片一致。",
+            "initial_request_at": 1794891816.4539125,
+            "publication_at": 1794892877.5746992,
+            "added_visual_style_instruction": "画风采用手工黏土定格动画，可见细腻捏塑肌理，全片一致。",
+            "retained_visual_warnings": [
+              "Shot12、13、14虽均有两只叠放纸箱，但上层箱的宽高比例在不同分镜首帧之间变化，切近景时有道具比例衔接瑕疵；这并非只在后续视频生成时才出现。",
+              "Shot11末段母亲已伸手接近风筝，Shot12开头又先放下双手再伸手承托，动作衔接有轻微回退。"
+            ]
+          }
+        ],
+        "mean_latency_seconds": 1080.962945342064,
+        "mean_output_duration_seconds": 130.45999999999998
+      }
+    },
+    "limits": [
+      "Two family-story premises, not the full ten-case suite.",
+      "Model, language model, style, generated story length, and startup accounting differ across deployments.",
+      "Playable complete films and recorded limited reviews do not establish perceptual quality equivalence."
+    ]
+  }
+}

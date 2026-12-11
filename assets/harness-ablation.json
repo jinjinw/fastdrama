@@ -1,0 +1,31 @@
+{
+  "run_id": "20261004_200521_0b981630_h3-pdd8-sol-shot-shot-20-h3-profile",
+  "method": "counterfactual replay of one successful trace",
+  "definitions": {
+    "strict_serial": "all recorded DAG branches run one after another; each branch retains its measured internal worker-pool duration",
+    "stage_barrier": "planning/service and reference branches may overlap, but downstream stages wait for whole-stage barriers",
+    "measured_dag": "observed end-to-end wall time from the original readiness-driven run"
+  },
+  "seconds": {
+    "strict_serial": 1928.2465057373047,
+    "stage_barrier": 1661.0495443344116,
+    "measured_dag": 1039.214831352234
+  },
+  "speedup_vs_dag": {
+    "strict_serial": 1.8554840130873194,
+    "stage_barrier": 1.5983697443704128
+  },
+  "recorded_stage_seconds": {
+    "planning": 366.56019258499146,
+    "service_startup": 149.69614434242249,
+    "subjects": 63.383760929107666,
+    "props": 127.6501784324646,
+    "scenes": 54.117056131362915,
+    "shot_parameters": 146.37047004699707,
+    "storyboards": 296.45531153678894,
+    "shot_h3": 261.94631004333496,
+    "shot_post": 278.9008049964905,
+    "intro": 110.9709575176239,
+    "final_assembly": 72.19531917572021
+  }
+}

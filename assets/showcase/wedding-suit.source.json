@@ -1,0 +1,13 @@
+{
+  "id": "wedding-suit",
+  "run_id": "20261116_v233_actual_actions_frontend_family_01",
+  "title": "舍不得脱",
+  "shots": 13,
+  "source_video_sha256": "ab8608e27b467307a8a576707c8e9d156df654bd433a6c7b144890ece4ff5c89",
+  "web_video_sha256": "f78d2e8bb177b881cfb80f83801e28f39215bae8c27fc48edda508b2af84f0c8",
+  "video": "wedding-suit.mp4",
+  "poster": "wedding-suit.jpg",
+  "bytes": 27217824,
+  "narrative_edited": false,
+  "audio_replaced": false
+}

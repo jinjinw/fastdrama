@@ -1,0 +1,69 @@
+{
+  "description": "Selected complete generated productions. These examples are separate from the paper's measured deployment comparison.",
+  "cases": [
+    {
+      "id": "wedding-suit",
+      "run_id": "20261116_v233_actual_actions_frontend_family_01",
+      "title": "舍不得脱",
+      "title_en": "One More Minute in the Suit",
+      "genre": "Family",
+      "style": "Cinematic realism",
+      "description": "On the eve of his daughter's wedding, a father complains about his new suit—and finds every reason to keep wearing it.",
+      "request": "婚礼前夜，父亲试穿女儿给他买的新西装，嘴上嫌浪费，却迟迟不肯脱下来。",
+      "hero_shot": "shot_009",
+      "hero_source": "qa/clips/raw/shot_009.attempt_01.a18a365e2424.mp4",
+      "hero_order": 2,
+      "selection_basis": "Clear father–daughter relationship; stable identities and warm photographic rendering. Minor action repetition and room-layout variation remain."
+    },
+    {
+      "id": "the-kept-kite",
+      "run_id": "20261116_210340_ec906835_drama",
+      "title": "没飞起来的风筝",
+      "title_en": "The Kite That Never Flew",
+      "genre": "Family",
+      "style": "Clay animation",
+      "description": "A mother is ready to throw away a badly made kite. Her grown son remembers something more important than whether it ever flew.",
+      "request": "一位母亲搬家时发现儿子一直珍藏着她多年前做坏的一只风筝，两人因此谈起从未说清的往事。",
+      "hero_shot": "shot_012",
+      "hero_source": "qa/clips/raw/shot_012.attempt_01.00e9623b0d3c.mp4",
+      "hero_order": 0,
+      "selection_basis": "Understandable dialogue, tactile clay rendering and a readable shared action. Minor box-proportion and gesture continuity differences remain."
+    },
+    {
+      "id": "a-voice-from-before",
+      "run_id": "20261116_131634_e198c1f5_drama",
+      "title": "留声",
+      "title_en": "A Voice from Before",
+      "genre": "Fantasy",
+      "style": "Chinese ink animation",
+      "description": "An old radio carries a man's younger voice. He hopes it can help him leave his family a message he never found the words to say.",
+      "request": "一位老人发现家里的旧收音机偶尔能收到自己年轻时的声音，于是想借此给家人留下一句话。",
+      "hero_shot": "shot_010",
+      "hero_source": "qa/clips/raw/shot_010.attempt_01.747beb383572.mp4",
+      "hero_order": 1,
+      "selection_basis": "Distinctive ink-and-paper rendering and a coherent emotional premise. One shot has a stronger paper-white border."
+    },
+    {
+      "id": "noodles-before-the-train",
+      "run_id": "20261115_114334_59924b44_drama",
+      "title": "赶车的那碗面",
+      "title_en": "Noodles Before the Train",
+      "genre": "Comedy",
+      "style": "Illustrated realism",
+      "description": "An order mix-up would be a small problem—if the customer did not have a train to catch.",
+      "request": "面馆老板临时出门，儿子和店员忙中弄混了一份订单，顾客却正好着急赶火车。",
+      "selection_basis": "A simple, readable comic situation with stable main identities. Takeaway-container details vary in a few shots."
+    },
+    {
+      "id": "notes-on-the-night-shift",
+      "run_id": "20261115_183925_52a49c00_drama",
+      "title": "夜班纸条",
+      "title_en": "Notes on the Night Shift",
+      "genre": "Suspense",
+      "style": "Cinematic illustration",
+      "description": "Anonymous notes keep arriving at a late-night convenience store. The clerk decides to find out whether they are a threat or a warning.",
+      "request": "深夜便利店连续收到没有署名的纸条，店员决定弄清楚留纸条的人想告诉她什么。",
+      "selection_basis": "Readable notes, recognizable locations and a resolved suspense premise. A minor police-uniform detail changes."
+    }
+  ]
+}

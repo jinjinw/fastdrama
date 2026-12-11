@@ -1,0 +1,92 @@
+{
+  "media_policy": "Complete productions, resized without cropping or scene edits; original produced audio stream copied.",
+  "cases": [
+    {
+      "id": "wedding-suit",
+      "run_id": "20261116_v233_actual_actions_frontend_family_01",
+      "title": "舍不得脱",
+      "shots": 13,
+      "source_video_sha256": "ab8608e27b467307a8a576707c8e9d156df654bd433a6c7b144890ece4ff5c89",
+      "web_video_sha256": "f78d2e8bb177b881cfb80f83801e28f39215bae8c27fc48edda508b2af84f0c8",
+      "video": "wedding-suit.mp4",
+      "poster": "wedding-suit.jpg",
+      "bytes": 27217824,
+      "narrative_edited": false,
+      "audio_replaced": false
+    },
+    {
+      "id": "the-kept-kite",
+      "run_id": "20261116_210340_ec906835_drama",
+      "title": "没飞起来的风筝",
+      "shots": 14,
+      "source_video_sha256": "291b36b04c5f99e1895a0adf1a8d63161a5136062d872fc525676a4912551717",
+      "web_video_sha256": "77152cad8c5c6c5d91037eee2f37192dedbbc04878c5d4b1ea2234f71c3d2bea",
+      "video": "the-kept-kite.mp4",
+      "poster": "the-kept-kite.jpg",
+      "bytes": 22465919,
+      "narrative_edited": false,
+      "audio_replaced": false
+    },
+    {
+      "id": "a-voice-from-before",
+      "run_id": "20261116_131634_e198c1f5_drama",
+      "title": "留声",
+      "shots": 14,
+      "source_video_sha256": "9246dbef6036c231c54d5fed1379ff1688f4a1d5d4e88c9c303ffdd762901cff",
+      "web_video_sha256": "2014eed8b65be239d496ffbaa262dee38818bc383f82d1415280cbf14e0f5ed2",
+      "video": "a-voice-from-before.mp4",
+      "poster": "a-voice-from-before.jpg",
+      "bytes": 39498811,
+      "narrative_edited": false,
+      "audio_replaced": false
+    },
+    {
+      "id": "noodles-before-the-train",
+      "run_id": "20261115_114334_59924b44_drama",
+      "title": "赶车的那碗面",
+      "shots": 15,
+      "source_video_sha256": "7e4a086e626bf41fe6c052994edb160e33f617e5bba326c8a56bef5aa41b4ea8",
+      "web_video_sha256": "2a51785fc7e469e3c599345e37b2367cfbe1b6e2b16351da6dbd4a160b6301c5",
+      "video": "noodles-before-the-train.mp4",
+      "poster": "noodles-before-the-train.jpg",
+      "bytes": 30796462,
+      "narrative_edited": false,
+      "audio_replaced": false
+    },
+    {
+      "id": "notes-on-the-night-shift",
+      "run_id": "20261115_183925_52a49c00_drama",
+      "title": "夜班纸条",
+      "shots": 16,
+      "source_video_sha256": "3d0a9ad30d70ca51b02401e2fb6c509fd6ce8acae3275581fb90a9faf849a3c9",
+      "web_video_sha256": "e5934fc02d1d5fb55faad089b1ae0eab7ace20bf39439047a0c75b1bde4de8d8",
+      "video": "notes-on-the-night-shift.mp4",
+      "poster": "notes-on-the-night-shift.jpg",
+      "bytes": 22698489,
+      "narrative_edited": false,
+      "audio_replaced": false
+    }
+  ],
+  "preview": {
+    "video": "selected-scenes.mp4",
+    "poster": "selected-scenes.jpg",
+    "scope": "Muted scene excerpts, separate from the complete subtitled films.",
+    "sources": [
+      {
+        "case": "the-kept-kite",
+        "shot": "shot_012",
+        "source_sha256": "fab177d6dafabd450d9486349ff7937c65c9cf3d60ec78d49f3364b8606ee19d"
+      },
+      {
+        "case": "a-voice-from-before",
+        "shot": "shot_010",
+        "source_sha256": "16094be735164aebf2685d64cbda8643ee904fcb3e79566bb677284da73a647d"
+      },
+      {
+        "case": "wedding-suit",
+        "shot": "shot_009",
+        "source_sha256": "5fef880f07ded771780a611e1bb4340e98e723f3dd5341bf9daaf608e6594ed8"
+      }
+    ]
+  }
+}

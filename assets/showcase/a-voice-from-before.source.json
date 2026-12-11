@@ -1,0 +1,13 @@
+{
+  "id": "a-voice-from-before",
+  "run_id": "20261116_131634_e198c1f5_drama",
+  "title": "留声",
+  "shots": 14,
+  "source_video_sha256": "9246dbef6036c231c54d5fed1379ff1688f4a1d5d4e88c9c303ffdd762901cff",
+  "web_video_sha256": "2014eed8b65be239d496ffbaa262dee38818bc383f82d1415280cbf14e0f5ed2",
+  "video": "a-voice-from-before.mp4",
+  "poster": "a-voice-from-before.jpg",
+  "bytes": 39498811,
+  "narrative_edited": false,
+  "audio_replaced": false
+}

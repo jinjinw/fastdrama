@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="FastDrama accelerates complete short-drama generation with dependency-aware orchestration and an efficient shot inference engine.">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="paper-source-sha256" content="c9f8a32af08215a74d5370dbff9fc1c26806f2b16ed6611fad2dc331cfe89e20">
+  <meta property="og:title" content="FastDrama — From a Story Request to a Complete Short Drama">
+  <meta property="og:description" content="Efficient production orchestration meets efficient shot inference. Explore complete generated films, the system, and measured results.">
+  <meta property="og:image" content="assets/showcase/project-film-poster.webp">
+  <title>FastDrama | Efficient End-to-End Short-Drama Generation</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/geist-variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=bb4782a808">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="container nav" aria-label="Main navigation">
+      <a class="wordmark" href="#top" aria-label="FastDrama home"><svg class="brand-icon" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="m5 4 18 10L5 24V4Z" fill="currentColor"/><path d="m12 5 12 7M12 23l12-7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>FastDrama</a>
+      <div class="nav-links"><a href="#project-video" aria-label="Project Video">Project <span class="nav-video-label">Video</span></a><a href="#how-to-use">How to Use</a><a href="#showcase">Showcase</a><a href="#method">Method</a><a href="#results">Results</a><a href="#paper">Paper</a></div>
+      <a id="nav-paper-pdf" class="nav-code" href="paper.pdf?v=8a69e2af35" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <main id="main">
+    <section id="top" class="hero container">
+      <div class="hero-content">
+        <div class="hero-copy">
+          <h1>FastDrama<span>.</span></h1>
+          <p class="hero-title">From a story request to a complete short drama.</p>
+          <!-- begin:authors --><!-- end:authors -->
+          <div class="hero-resources">
+            <a href="#paper">Paper ↗</a>
+
+          </div>
+        </div>
+        <div class="hero-timing">
+          <p class="hero-timing-label">End-to-End Latency</p>
+          <div class="hero-timing-values">
+            <div><strong data-stat="base_minutes">125.8</strong> <span class="hero-timing-unit">min</span><small>Base + Serial</small></div>
+            <span class="hero-timing-arrow" aria-hidden="true">→</span>
+            <div><strong class="green-text" data-stat="fast_minutes">12.7</strong> <span class="hero-timing-unit">min</span><small>FastDrama</small></div>
+          </div>
+          <p class="hero-timing-context">Same 21-shot plan <span aria-hidden="true">·</span> <a href="#results">View results ↗</a></p>
+        </div>
+      </div>
+
+      <div id="videos" class="video-feature">
+        <figure id="project-video" class="hero-stage" aria-labelledby="project-video-title">
+          <figcaption class="project-video-bar">
+            <strong id="project-video-title">Project Video</strong>
+            <time datetime="PT33.03S">0:33</time>
+            <button id="hero-sound" type="button" aria-controls="hero-video" hidden>Tap for sound</button>
+          </figcaption>
+          <video id="hero-video" controls muted playsinline preload="metadata" poster="assets/showcase/project-film-poster.webp?v=708e179" aria-labelledby="project-video-title" width="1920" height="1080">
+            <source src="assets/showcase/project-film.mp4?v=d3a02bd65c29" type="video/mp4">
+          </video>
+        </figure>
+      </div>
+
+      <div class="headline-metrics" aria-label="Results from the paper">
+        <div><strong data-stat="overall">9.90×</strong><span>End-to-End Speedup</span></div>
+        <div><strong data-stat="scheduling">3.01×</strong><span>Workflow Speedup</span></div>
+        <div><strong data-stat="inference">9.96×</strong><span>Per-Shot Inference Speedup</span></div>
+      </div>
+      <p class="metric-context">One eight-GPU worker per deployment <span>·</span> <a href="#results">Measurement details ↗</a></p>
+    </section>
+
+    <section id="how-to-use" class="container walkthrough-section" aria-labelledby="walkthrough-title">
+      <div class="walkthrough-heading">
+        <h2 id="walkthrough-title">How to Use FastDrama</h2>
+        <time id="walkthrough-duration" datetime="PT224.63S">3:45</time>
+      </div>
+      <figure class="video-feature hero-stage" aria-labelledby="walkthrough-title">
+        <div class="film-player walkthrough-player">
+          <video id="walkthrough-video" data-portrait-src="assets/showcase/frontend-walkthrough-portrait.mp4?v=82fb039a15de" data-portrait-poster="assets/showcase/frontend-walkthrough-portrait-poster.webp?v=df4a64feb46c" controls playsinline preload="none" poster="assets/showcase/frontend-walkthrough-poster.webp?v=cf28eea80392" aria-labelledby="walkthrough-title" width="2560" height="1440">
+            <source src="assets/showcase/frontend-walkthrough.mp4?v=da17fb3389ca" type="video/mp4">
+          </video>
+          <button class="film-play" type="button" data-play-film aria-label="Play the usage walkthrough">
+            <img src="assets/showcase/frontend-walkthrough-poster.webp?v=cf28eea80392" alt="" loading="lazy" width="1280" height="720">
+            <span class="play-symbol" aria-hidden="true">▶</span>
+            <span class="play-label">Play walkthrough</span>
+          </button>
+        </div>
+      </figure>
+    </section>
+
+    <section id="showcase" class="section showcase-section">
+      <div class="container">
+        <div class="section-heading"><div><p class="eyebrow">01 / Selected Productions</p><h2>Stories worth watching.</h2></div><p>Different genres and visual styles. Complete short dramas with generated dialogue, an introduction, bilingual subtitles, and music.</p></div>
+        <div class="gallery-toolbar">
+          <p class="gallery-label">Complete Films</p>
+          <div class="gallery-navigation"><span id="gallery-count" aria-live="polite">1–2 / 5</span><button id="gallery-prev" class="icon-button" type="button" aria-label="Previous films">←</button><button id="gallery-next" class="icon-button" type="button" aria-label="Next films">→</button></div>
+        </div>
+        <div class="showcase-viewport" tabindex="0" aria-label="Generated short dramas"><div class="showcase-track" id="showcase-track"><!-- begin:showcase-track -->
+<article class="showcase-card">
+          <div class="film-player"><video controls playsinline preload="none" poster="assets/showcase/wedding-suit.jpg" aria-label="One More Minute in the Suit — complete short drama"><source src="assets/showcase/wedding-suit.mp4" type="video/mp4"></video><button class="film-play" type="button" data-play-film aria-label="Play One More Minute in the Suit"><img src="assets/showcase/wedding-suit.jpg" alt="" loading="lazy" width="1280" height="720"><span class="play-symbol" aria-hidden="true">▶</span><span class="play-label">Watch Complete Film</span></button></div>
+          <div class="showcase-copy"><div class="case-meta"><span class="genre-badge">Family</span><span>Cinematic realism</span></div><h3>One More Minute in the Suit</h3><p class="case-title-zh" lang="zh">舍不得脱</p><p class="case-description">On the eve of his daughter&#x27;s wedding, a father complains about his new suit—and finds every reason to keep wearing it.</p><div class="case-bottom"><span>13 Shots · Complete Film</span><a href="assets/showcase/wedding-suit.mp4" target="_blank" rel="noopener">Open Film ↗</a></div><details class="story-request"><summary>Story Premise</summary><p lang="zh">婚礼前夜，父亲试穿女儿给他买的新西装，嘴上嫌浪费，却迟迟不肯脱下来。</p></details></div>
+        </article>
+<article class="showcase-card">
+          <div class="film-player"><video controls playsinline preload="none" poster="assets/showcase/the-kept-kite.jpg" aria-label="The Kite That Never Flew — complete short drama"><source src="assets/showcase/the-kept-kite.mp4" type="video/mp4"></video><button class="film-play" type="button" data-play-film aria-label="Play The Kite That Never Flew"><img src="assets/showcase/the-kept-kite.jpg" alt="" loading="lazy" width="1280" height="720"><span class="play-symbol" aria-hidden="true">▶</span><span class="play-label">Watch Complete Film</span></button></div>
+          <div class="showcase-copy"><div class="case-meta"><span class="genre-badge">Family</span><span>Clay animation</span></div><h3>The Kite That Never Flew</h3><p class="case-title-zh" lang="zh">没飞起来的风筝</p><p class="case-description">A mother is ready to throw away a badly made kite. Her grown son remembers something more important than whether it ever flew.</p><div class="case-bottom"><span>14 Shots · Complete Film</span><a href="assets/showcase/the-kept-kite.mp4" target="_blank" rel="noopener">Open Film ↗</a></div><details class="story-request"><summary>Story Premise</summary><p lang="zh">一位母亲搬家时发现儿子一直珍藏着她多年前做坏的一只风筝，两人因此谈起从未说清的往事。</p></details></div>
+        </article>
+<article class="showcase-card">
+          <div class="film-player"><video controls playsinline preload="none" poster="assets/showcase/a-voice-from-before.jpg" aria-label="A Voice from Before — complete short drama"><source src="assets/showcase/a-voice-from-before.mp4" type="video/mp4"></video><button class="film-play" type="button" data-play-film aria-label="Play A Voice from Before"><img src="assets/showcase/a-voice-from-before.jpg" alt="" loading="lazy" width="1280" height="720"><span class="play-symbol" aria-hidden="true">▶</span><span class="play-label">Watch Complete Film</span></button></div>
+          <div class="showcase-copy"><div class="case-meta"><span class="genre-badge">Fantasy</span><span>Chinese ink animation</span></div><h3>A Voice from Before</h3><p class="case-title-zh" lang="zh">留声</p><p class="case-description">An old radio carries a man&#x27;s younger voice. He hopes it can help him leave his family a message he never found the words to say.</p><div class="case-bottom"><span>14 Shots · Complete Film</span><a href="assets/showcase/a-voice-from-before.mp4" target="_blank" rel="noopener">Open Film ↗</a></div><details class="story-request"><summary>Story Premise</summary><p lang="zh">一位老人发现家里的旧收音机偶尔能收到自己年轻时的声音，于是想借此给家人留下一句话。</p></details></div>
+        </article>
+<article class="showcase-card">
+          <div class="film-player"><video controls playsinline preload="none" poster="assets/showcase/noodles-before-the-train.jpg" aria-label="Noodles Before the Train — complete short drama"><source src="assets/showcase/noodles-before-the-train.mp4" type="video/mp4"></video><button class="film-play" type="button" data-play-film aria-label="Play Noodles Before the Train"><img src="assets/showcase/noodles-before-the-train.jpg" alt="" loading="lazy" width="1280" height="720"><span class="play-symbol" aria-hidden="true">▶</span><span class="play-label">Watch Complete Film</span></button></div>
+          <div class="showcase-copy"><div class="case-meta"><span class="genre-badge">Comedy</span><span>Illustrated realism</span></div><h3>Noodles Before the Train</h3><p class="case-title-zh" lang="zh">赶车的那碗面</p><p class="case-description">An order mix-up would be a small problem—if the customer did not have a train to catch.</p><div class="case-bottom"><span>15 Shots · Complete Film</span><a href="assets/showcase/noodles-before-the-train.mp4" target="_blank" rel="noopener">Open Film ↗</a></div><details class="story-request"><summary>Story Premise</summary><p lang="zh">面馆老板临时出门，儿子和店员忙中弄混了一份订单，顾客却正好着急赶火车。</p></details></div>
+        </article>
+<article class="showcase-card">
+          <div class="film-player"><video controls playsinline preload="none" poster="assets/showcase/notes-on-the-night-shift.jpg" aria-label="Notes on the Night Shift — complete short drama"><source src="assets/showcase/notes-on-the-night-shift.mp4" type="video/mp4"></video><button class="film-play" type="button" data-play-film aria-label="Play Notes on the Night Shift"><img src="assets/showcase/notes-on-the-night-shift.jpg" alt="" loading="lazy" width="1280" height="720"><span class="play-symbol" aria-hidden="true">▶</span><span class="play-label">Watch Complete Film</span></button></div>
+          <div class="showcase-copy"><div class="case-meta"><span class="genre-badge">Suspense</span><span>Cinematic illustration</span></div><h3>Notes on the Night Shift</h3><p class="case-title-zh" lang="zh">夜班纸条</p><p class="case-description">Anonymous notes keep arriving at a late-night convenience store. The clerk decides to find out whether they are a threat or a warning.</p><div class="case-bottom"><span>16 Shots · Complete Film</span><a href="assets/showcase/notes-on-the-night-shift.mp4" target="_blank" rel="noopener">Open Film ↗</a></div><details class="story-request"><summary>Story Premise</summary><p lang="zh">深夜便利店连续收到没有署名的纸条，店员决定弄清楚留纸条的人想告诉她什么。</p></details></div>
+        </article>
+<!-- end:showcase-track --></div></div>
+      </div>
+    </section>
+
+    <section id="method" class="section container">
+      <div class="section-heading"><div><p class="eyebrow">02 / The System</p><h2>Less waiting.<br>Faster shot generation.</h2></div><p>Our production harness overlaps tasks across the workflow. Our shot inference engine accelerates video generation. Together, they reduce the time to a finished short drama.</p></div>
+      <div class="method-tabs" role="tablist" aria-label="FastDrama acceleration levels"><button id="harness-tab" type="button" role="tab" aria-selected="true" aria-controls="harness-panel" tabindex="0">01 <span>Production Harness</span></button><button id="engine-tab" type="button" role="tab" aria-selected="false" aria-controls="engine-panel" tabindex="-1">02 <span>Shot Inference Engine</span></button></div>
+      <div class="method-panels">
+        <article id="harness-panel" class="method-card" role="tabpanel" aria-labelledby="harness-tab">
+          <div class="method-copy"><span class="small-pill">Harness Level</span><h3>Start each task <br>when it is ready.</h3><p>Prepare later shots and process completed shot videos while other shot videos are being generated.</p><ul><li>Follow the inputs each task actually needs.</li><li>Overlap image services, GPU workers, and CPU workers.</li><li>Schedule the introduction and music alongside story shots.</li></ul></div>
+          <div class="harness-visual">
+            <figure class="harness-mobile">
+              <figcaption>Three shots in parallel</figcaption>
+              <ul>
+                <li><img src="assets/showcase/project-film-shot14.webp" alt="" loading="lazy" width="256" height="144"><div><span>Shot 14</span><strong>Prepare storyboard</strong></div></li>
+                <li><img src="assets/showcase/project-film-shot13.webp" alt="" loading="lazy" width="256" height="144"><div><span>Shot 13</span><strong>Generate video</strong></div></li>
+                <li><img src="assets/showcase/project-film-shot12.webp" alt="" loading="lazy" width="256" height="144"><div><span>Shot 12</span><strong>Add subtitles</strong></div></li>
+              </ul>
+            </figure>
+            <button class="figure-button" type="button" data-figure="assets/figures/harness.png" data-caption="Efficient Production Harness — Figure 2 in the technical report." aria-label="Enlarge the production harness diagram">
+              <img src="assets/figures/harness.png" alt="Production tasks and the individual inputs each task requires" loading="lazy" width="2400" height="1350">
+              <span class="enlarge-hint">Enlarge Full Diagram ↗</span>
+            </button>
+          </div>
+        </article>
+        <article id="engine-panel" class="method-card" role="tabpanel" aria-labelledby="engine-tab" hidden><div class="method-copy"><span class="small-pill">Inference Level</span><h3>Make each <br>shot faster.</h3><p>Reduce model computation and repeated work around each reference-conditioned audio-video request.</p><ul><li>Use few-step generation and reference-aware sparse attention.</li><li>Keep the model resident and reuse shared reference features.</li><li>Encode completed videos while subsequent inference runs.</li></ul></div><button class="figure-button" type="button" data-figure="assets/figures/engine.png" data-caption="Efficient Shot Inference Engine — Figure 3 in the technical report." aria-label="Enlarge the shot inference engine diagram"><img src="assets/figures/engine.png" alt="Reference feature reuse, audio-video inference, and asynchronous MP4 output" loading="lazy" width="2400" height="1350"><span class="enlarge-hint">Enlarge Figure ↗</span></button></article>
+      </div>
+      <details class="overview-details"><summary>System Overview <span aria-hidden="true">+</span></summary><button class="figure-button overview-figure" type="button" data-figure="assets/figures/overview.png" data-caption="FastDrama overview — Figure 1 in the technical report." aria-label="Enlarge FastDrama system overview"><img src="assets/figures/overview.png" alt="A stage-by-stage schedule compared with FastDrama's overlapping production and shorter shot inference" loading="lazy" width="2400" height="1350"><span class="enlarge-hint">Enlarge Figure ↗</span></button></details>
+      <details class="abstract-details">
+        <summary>Read the Abstract <span aria-hidden="true">+</span></summary>
+        <p id="abstract-copy" class="abstract-copy"><!-- begin:abstract-copy -->Generating a short drama typically requires writing a script, preparing reference images and storyboards, generating shot videos, and combining them into a finished video. A <span class="nowrap">stage-by-stage</span> schedule can delay tasks whose inputs are already available, while reference encoding and iterative denoising make each shot video computationally expensive to generate. To this end, we present FastDrama, which reduces <span class="nowrap">request-to-video</span> latency through an efficient production harness and an integrated shot inference engine. At the harness level, we represent task dependencies across the entire workflow as a directed acyclic graph (DAG), scheduling each task when its required inputs and computing resources are available. At the inference level, we reduce <span class="nowrap">per-shot</span> computation using <span class="nowrap">few-step</span> generation and sparse attention adapted to multimodal references. The engine also reuses shared reference features and overlaps CPU video encoding with subsequent GPU generation to reduce repeated preparation and output overhead. Using the same <span class="nowrap">21-shot</span> plan, FastDrama achieves an observed 9.90× <span class="nowrap">end-to-end</span> speedup over our base deployment with fully serial production. Specifically, keeping base inference unchanged, <span class="nowrap">dependency-aware</span> orchestration provides a 3.01× workflow speedup over fully serial execution. Separately, our shot inference engine achieves a 9.96× <span class="nowrap">per-shot</span> inference speedup over the base inference engine. These results support joint optimization of the production harness and inference engine as a practical approach to fast <span class="nowrap">end-to-end</span> <span class="nowrap">short-drama</span> generation.<!-- end:abstract-copy --></p>
+      </details>
+    </section>
+
+    <section id="results" class="section results-section">
+      <div class="container">
+        <div class="section-heading"><div><p class="eyebrow">03 / Measured Performance</p><h2>From <span data-stat="base_minutes">125.8</span> to<br><span class="green-text" data-stat="fast_minutes">12.7</span> minutes.</h2></div><p>The same 21-shot plan, three completed productions. Keeping the base model fixed shows the scheduling benefit; changing the inference engine shows the additional deployment benefit.</p></div>
+        <div class="performance-panel">
+          <div class="performance-chart"><div class="chart-topline"><h3>Time to a Finished Short Drama</h3><span>Lower is better ↓</span></div><div id="deployment-bars"><!-- begin:deployment-bars -->
+<div class="bar-row" data-deployment="base_serial"><div class="bar-label"><span>A · Base + Serial</span><span class="bar-value">125m 48s</span></div><div class="bar-track" role="img" aria-label="A · Base + Serial: 125.8 minutes"><div class="bar-fill" style="width:100.000%"></div></div></div>
+<div class="bar-row" data-deployment="base_dag"><div class="bar-label"><span>B · Base + DAG</span><span class="bar-value">41m 51s</span></div><div class="bar-track" role="img" aria-label="B · Base + DAG: 41.8 minutes"><div class="bar-fill" style="width:33.262%"></div></div></div>
+<div class="bar-row" data-deployment="pdd8_sol_dag"><div class="bar-label"><span>C · FastDrama</span><span class="bar-value">12m 42s</span></div><div class="bar-track" role="img" aria-label="C · FastDrama: 12.7 minutes"><div class="bar-fill" style="width:10.099%"></div></div></div>
+<!-- end:deployment-bars --></div><p class="chart-caption">End-to-end latency covers story planning through final video delivery.</p></div>
+          <div class="performance-callout"><span class="small-pill">Complete Workflow</span><strong data-stat="overall">9.90×</strong><p>Faster End-to-End Delivery</p><div class="callout-rule"></div><span>One shared plan<br>21 planned shots<br>8 × GB200 per deployment<br>1K reference images</span></div>
+        </div>
+        <details class="protocol-details"><summary>Measurement Protocol <span aria-hidden="true">+</span></summary><p>End-to-end latency includes story planning and production. Per-shot inference time is averaged after worker warmup.</p><div class="table-scroll"><table><caption>Three deployments, as reported in the paper</caption><thead><tr><th>Deployment</th><th>Steps</th><th>Inference / Shot (s)</th><th>Production (s)</th><th>End to End (s)</th></tr></thead><tbody id="deployment-rows"><!-- begin:deployment-rows --><tr><td>A: Base + Serial</td><td>50</td><td>87.07</td><td>7434.06</td><td>7548.47</td></tr><tr><td>B: Base + DAG</td><td>50</td><td>87.61</td><td>2396.40</td><td>2510.81</td></tr><tr class="best"><td>C: FastDrama</td><td>8</td><td>8.79</td><td>647.88</td><td>762.29</td></tr><!-- end:deployment-rows --></tbody></table></div></details>
+        <div class="comparison-heading"><div><p class="eyebrow">Watch the Comparison</p><h3>Same Plan. Three Deployments.</h3></div><div class="segmented" role="group" aria-label="Choose comparison videos"><button data-comparison="002" class="active" type="button" aria-pressed="true">Shot 02</button><button data-comparison="003" type="button" aria-pressed="false">Shot 03</button><button data-comparison="full" type="button" aria-pressed="false">Full Films</button></div></div>
+        <div class="comparison-controls"><div><button id="comparison-play" class="button button-dark button-small" type="button">Play Together <span aria-hidden="true">▶</span></button><button id="comparison-pause" class="button button-light button-small" type="button">Pause All <span aria-hidden="true">Ⅱ</span></button></div><label>Audio <select id="comparison-audio"><option value="fast">FastDrama</option><option value="serial">Base + Serial</option><option value="base">Base + DAG</option><option value="none">Muted</option></select></label></div>
+        <div class="comparison-grid" id="comparison-group">
+          <article class="comparison-card"><div class="comparison-card-head"><span class="deployment-letter">A</span><h4>Base + Serial</h4><span>50 Steps</span></div><video controls playsinline muted preload="none" data-arm="serial" poster="assets/comparisons/deployment21/serial-poster.jpg"><source src="assets/comparisons/deployment21/serial-002.mp4" type="video/mp4"></video><p>Serial Production <span data-stat="base_time">125m 48s</span></p></article>
+          <article class="comparison-card"><div class="comparison-card-head"><span class="deployment-letter">B</span><h4>Base + DAG</h4><span>50 Steps</span></div><video controls playsinline muted preload="none" data-arm="base" poster="assets/comparisons/deployment21/base-poster.jpg"><source src="assets/comparisons/deployment21/base-002.mp4" type="video/mp4"></video><p>Dependency-Aware Production <span data-stat="dag_time">41m 51s</span></p></article>
+          <article class="comparison-card featured"><div class="comparison-card-head"><span class="deployment-letter">C</span><h4>FastDrama</h4><span>8-Step Adapter</span></div><video controls playsinline preload="none" data-arm="fast" poster="assets/comparisons/deployment21/fast-poster.jpg"><source src="assets/comparisons/deployment21/fast-002.mp4" type="video/mp4"></video><p>Efficient Harness + Engine <span data-stat="fast_time">12m 42s</span></p></article>
+        </div>
+        <p id="comparison-status" class="section-note" aria-live="polite">Matched shot videos are aligned for inspection. Only the selected audio track plays. Full films have independently generated introductions and need not align.</p>
+        <div class="ablation-grid">
+          <details class="ablation-card"><summary><span><span class="eyebrow">Scheduling Ablation</span><b>How does scheduling reduce production time?</b></span><span aria-hidden="true">+</span></summary><p>All three schedules use the same 23-shot plan and inference engine. Speedup is relative to fully serial production.</p><div class="table-scroll"><table><caption>Production time after planning</caption><thead><tr><th>Schedule</th><th>Mean Time (s)</th><th>Speedup</th></tr></thead><tbody id="schedule-rows"><!-- begin:schedule-rows --><tr><td>Fully serial production</td><td>4582.68</td><td>1.00×</td></tr><tr><td>Within-stage parallelism</td><td>1108.02</td><td>4.14×</td></tr><tr class="best"><td>Cross-stage overlap (FastDrama)</td><td>604.61</td><td>7.58×</td></tr><!-- end:schedule-rows --></tbody></table></div></details>
+          <details class="ablation-card"><summary><span><span class="eyebrow">Shot Engine Ablation</span><b>Where does inference get faster?</b></span><span aria-hidden="true">+</span></summary><p>Each configuration uses the same nine-second request, seed, and eight-GPU GB200 worker. Times are measured after warmup.</p><div class="table-scroll"><table><caption>Single-request engine ablation</caption><thead><tr><th>Configuration</th><th>Mean Inference / Shot (s)</th></tr></thead><tbody id="engine-rows"><!-- begin:engine-rows --><tr><td>Base (50 steps), dense</td><td>149.81</td></tr><tr><td>PDD8, dense</td><td>28.41</td></tr><tr><td>PDD8 + Sol-Attn, reference-prefix sink</td><td>17.77</td></tr><tr><td>PDD8 + Sol-Attn, text-only sink</td><td>15.23</td></tr><tr><td>PDD8 + Sol-Attn, no sink, reference caches off</td><td>12.61</td></tr><tr class="best"><td>FastDrama</td><td>12.23</td></tr><!-- end:engine-rows --></tbody></table></div></details>
+        </div>
+        <details class="systems-comparison">
+          <summary>
+            <span><span class="eyebrow">Across Short-Drama Systems</span><strong class="systems-title">From the same story premise to a finished film.</strong></span>
+            <span class="disclosure-sign" aria-hidden="true"></span>
+          </summary>
+          <p class="systems-copy">Each system generates a complete film from the Wedding Suit and Childhood Kite premises. FastDrama delivers both films fastest, with the shortest mean delivery time.</p>
+          <div class="table-scroll"><table><caption>Mean film length and end-to-end latency across two stories.</caption><thead><tr><th>System</th><th>H3 Configuration</th><th>Film Length (s)</th><th>Latency (min)</th></tr></thead><tbody id="system-rows"><!-- begin:system-rows --><tr><td>ViMax</td><td>FL2VA, 50-step dense</td><td>129.5</td><td>20.1</td></tr><tr><td>ArcReel</td><td>Ref2VA, 50-step dense</td><td>124.4</td><td>67.2</td></tr><tr><td>VideoClaw</td><td>Ref2VA, 50-step dense</td><td>150.0</td><td>46.8</td></tr><tr class="best"><td>FastDrama</td><td>Ref2VA, 8-step Sol-Attn</td><td>130.5</td><td>18.0</td></tr><!-- end:system-rows --></tbody></table></div>
+        </details>
+      </div>
+    </section>
+
+    <section id="paper" class="section container paper-section">
+      <div><p class="eyebrow">04 / Paper</p><h2>Read the report.<br>Explore the system.</h2><p>Our technical report describes the production harness, shot inference engine, measured deployments, and current evaluation limits.</p><div class="hero-actions"><a id="technical-report-pdf" class="button button-dark" href="paper.pdf?v=8a69e2af35" target="_blank" rel="noopener">Technical Report <span aria-hidden="true">↗</span></a></div><p class="paper-title" id="paper-title"><!-- begin:paper-title -->FastDrama: Accelerating End-to-End Short-Drama Generation via Dependency-Aware Orchestration and Efficient Shot Inference Engine<!-- end:paper-title --></p><p class="acknowledgements">Built on <a href="https://github.com/MiniMax-AI/MiniMax-H3" target="_blank" rel="noopener noreferrer">MiniMax-H3</a> and <a href="https://nvlabs.github.io/Sana/Sol-Engine/" target="_blank" rel="noopener noreferrer">Sol Engine</a>. See the report for the complete references and attribution.</p></div>
+      <div class="citation-card"><div class="citation-heading"><h3>Citation</h3><button id="copy-citation" class="copy-button" type="button">Copy BibTeX</button></div><pre tabindex="0"><code id="bibtex"><!-- begin:bibtex -->@misc{fastdrama2026,
+  title = {FastDrama: Accelerating End-to-End Short-Drama Generation via Dependency-Aware Orchestration and Efficient Shot Inference Engine},
+  year = {2026},
+  howpublished = {\url{https://jinjinw.github.io/fastdrama/}},
+  note = {Project page}
+}<!-- end:bibtex --></code></pre><p id="copy-status" class="section-note" aria-live="polite"></p></div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="container"><a class="wordmark" href="#top">FastDrama<span class="wordmark-dot">.</span></a><a href="#top">Back to Top ↑</a></div></footer>
+  <dialog id="figure-dialog" aria-labelledby="figure-caption"><div class="dialog-toolbar"><p id="figure-caption"></p><button id="figure-close" class="icon-button" type="button" aria-label="Close enlarged figure">×</button></div><div class="dialog-image"><img id="figure-image" alt=""></div><a id="figure-original" target="_blank" rel="noopener">Open Full-Resolution Image ↗</a></dialog>
+  <noscript><style>.film-play, .method-tabs { display: none !important; } .method-card[hidden] { display: grid !important; }</style><p class="noscript-notice">Videos, figures, and the report are available without JavaScript. Enable JavaScript for synchronized playback and gallery controls.</p></noscript>
+  <script src="app.js?v=44f6f99c97" defer></script>
+</body>
+</html>

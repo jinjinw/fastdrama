@@ -1,0 +1,36 @@
+{
+  "comparison": "paired 20-shot end-to-end deployment",
+  "request_policy": "same story request and strict 20-shot target",
+  "hardware": {
+    "gpus": 8,
+    "tensor_parallel": 1,
+    "ulysses_parallel": 8
+  },
+  "reference_image_policy": "1K",
+  "variants": {
+    "base50_dense": {
+      "run_id": "base50-paper-baseline",
+      "model_evaluations": 50,
+      "wall_seconds": 3749.314483642578,
+      "stable_inference_mean_seconds": 96.9173,
+      "stable_backend_delivery_mean_seconds": 98.6874,
+      "body_output_seconds": 121.5,
+      "observed_incident": "one 106.68-second final-stage attempt failed when the external music provider returned HTTP 429"
+    },
+    "pdd8_sol_attn": {
+      "run_id": "20261007_070952_8e723a2f_h3-pdd8-sol-shot-1822shot-bgmprofile",
+      "model_evaluations": 8,
+      "wall_seconds": 851.6036257743835,
+      "stable_inference_mean_seconds": 10.9467,
+      "stable_backend_delivery_mean_seconds": 13.0587,
+      "body_output_seconds": 147.0
+    }
+  },
+  "derived": {
+    "observed_end_to_end_speedup": 4.40265,
+    "retry_adjusted_end_to_end_speedup": 4.277,
+    "stable_inference_speedup": 8.85355,
+    "stable_backend_delivery_speedup": 7.557
+  },
+  "interpretation": "The pair measures deployable pipelines, not a single-variable algorithmic ablation. Planning is stochastic, aggregate output duration differs, and the raw Base50 wall time retains an external-provider retry. The fixed-shot inference probe in the paper is used for attention-policy diagnosis."
+}

@@ -1,0 +1,146 @@
+FastDrama Studio Tutorial
+One More Turn
+English narration and Chinese translation
+
+Follow a new production from prompt to finished film
+
+[00:00] Make a short drama from a prompt
+In this video, we're going to show you how FastDrama turns one prompt into a short drama.
+这段视频会演示怎么用 FastDrama 把一句需求做成短剧。
+Let's start with a daughter and a wind-up bird that won't sing.
+我们从一个女儿和一只不肯唱歌的发条鸟讲起。
+
+[00:11] Watch planning appear
+FastDrama shows the plan in four parts.
+四张策划卡片出现在画布上。
+The synopsis fills in as the script starts.
+梗概填上内容，剧本开始生成。
+
+[00:18] StoryPlan · Synopsis
+The synopsis gives you the plot at a glance.
+从梗概可以先看懂故事。
+Open it to see why the bird won't sing.
+点开梗概，就能看到发条鸟不唱歌的原因。
+
+[00:25] StoryPlan · Script and Dialogue
+The script shows what each character says.
+在剧本里可以查看每个角色的台词。
+Here's the daughter's line. Wait, Dad. Let me have a try.
+这就是她对爸爸说的话。等等，爸爸。让我试试。
+
+[00:33] StoryPlan · Characters, Scenes, and Props
+The asset list shows what needs making.
+素材清单会列出这部剧需要准备哪些素材。
+Here are the two characters, their clock shop, and the props for the repair.
+这里列出父女俩、他们的钟表铺，还有修发条鸟用到的道具。
+
+[00:40] StoryPlan · Shot Planning
+The shot plan shows how each scene is framed.
+分镜计划会说明每场戏怎么取景。
+Open shot one to see what its opening frame needs.
+点开第一镜，就能看清它的起始画面要包含什么。
+
+[00:47] Reference images → storyboards
+The canvas shows what each shot needs. Turn on All dependencies.
+在画布上打开「全部依赖」，就能看到每张分镜需要哪些图。
+Look for the father, the daughter, their clock shop, and the wind-up bird.
+父女俩、钟表铺和蓝色发条鸟各有一张参考卡。
+Moving light shows which reference images are still being generated.
+素材准备好就会出现在原来的位置。沿着亮起的连线看向分镜。
+A storyboard can start once its own reference images are ready.
+某个镜头所需的参考图备齐后，它的分镜就能开始生成。
+
+[01:04] Compare the first three storyboards
+You can compare opening frames across shots in the storyboard column. Here are the first three.
+分镜栏按剧情顺序排列。这里可以一起看第一、第二和第三镜的起始画面。
+
+[01:12] Generate the shot videos
+Each storyboard guides a shot video. Ready videos appear next to their storyboards.
+每张分镜引导一个镜头视频。视频生成后，就会出现在分镜旁边。
+
+[01:18] Open the finished drama
+FastDrama joins the shots with their dialogue and subtitles. Open Final video to watch.
+FastDrama 会把镜头、原声对白和字幕合成一部短剧。点开「成片」就能播放。
+
+[01:23] One More Turn · Finished drama
+
+[01:29] Revise Shot 3 on the canvas
+You can revise one storyboard when its framing needs work.
+如果取景不合适，可以单独修改某张分镜。
+In Shot 3, I ask for a higher, wider view of the same bird and hands.
+这里我请 FastDrama 把第三镜的取景抬高、拉宽，保留这只鸟和原来的手部动作。
+Click Regenerate to send the instruction with the original image.
+点击重新生成。原图会和修改要求一起提交。
+Here is the new image. You can see more of the workbench.
+新图回来了。现在能看到更多工作台。
+
+[01:50] Make a second episode
+FastDrama can also create new episodes. Let's make episode two of One More Turn.
+FastDrama 也支持制作续集。我们接着做《One More Turn》的第二集。
+
+[01:55] Find and approve an online reference
+The Agent can search for reference images. We need a wooden mantel clock.
+Agent 可以帮你搜参考图。这一集我们需要一张木质座钟的照片。
+Pick the wooden clock and tell FastDrama which prop the photo should guide.
+选中木质座钟的照片，告诉 FastDrama 这张图要用在哪个道具上。
+Click Use this image to attach it to the next request.
+点击采用这张，把它加到下一条请求里。
+
+[02:10] Upload and assign a prop reference
+You can upload your own references, too. This photo guides the red alarm clock.
+你也可以上传自己的参考图。我们用这张照片指定红色闹钟的样子。
+Set its purpose to Prop and name the object. Now each clock has a reference.
+把用途选为道具，再填上对应的名称。这样两只钟都有了各自的参考图。
+
+[02:23] Use both references to continue the series
+Both photos can guide one production. We'll use them in episode two.
+一集里可以同时使用多张参考图。我们把这两张都用在第二集里。
+This time, Dad and his daughter try to get two clocks ticking together.
+这一集里，父女俩要让两只钟走出相同的节奏。
+
+[02:33] Send the episode request once
+One request sets this episode in motion.
+这条制作需求只发送一次。
+FastDrama starts making the new episode.
+FastDrama 会新建这一集，并自动开始制作。
+
+[02:40] Watch new storyboards appear
+FastDrama lets you follow each episode on its own canvas.
+在 FastDrama 里，每一集都有自己的画布，可以跟进制作进度。
+New storyboard cards appear after planning.
+策划完成后，画布上出现第二集的分镜卡。
+The moving lines link both clock references to the shots that need them.
+看流光从两只钟的参考图，沿连线走向需要它们的分镜。
+The opening frame appears here, then the card is marked complete.
+首帧出现在这张分镜卡上，随后状态变为完成。
+
+[02:58] See the full dependency graph
+The full graph shows what every shot needs. Use All dependencies to reveal it.
+完整的依赖图能看出每个镜头需要哪些素材。打开「全部依赖」就能看到。
+
+[03:03] Check both clocks in the new storyboard
+A series can reuse character images, voices, and locations across episodes.
+同一系列的各集可以复用人物图、音色和场景。这一集沿用原来的父女俩和钟表铺。
+Open the last storyboard. Both reference clocks are now on the same workbench.
+打开最后一张分镜。两张参考图里的钟，已经出现在同一张工作台上。
+
+[03:14] Open the new episode from Projects
+Projects keeps every episode grouped by its series.
+项目库会把同一系列的各集归在一起。
+Here are both episodes. Choose Two Clocks, One Tune.
+选中刚生成的一集《Two Clocks, One Tune》。
+Open Final video to see the two clocks in the finished shot.
+点开成片，就能在最终的视频镜头里看到这两只钟。
+
+[03:30] Two Clocks, One Tune · Finished episode
+
+[03:34] Open the timing chart
+FastDrama records a time profile for each production. Open the timing chart to see it.
+FastDrama 会记录每次制作的耗时。在成片页面打开甘特图就能查看。
+
+[03:39] Read the new episode’s profile
+The rows show how long each stage ran and which stages overlapped.
+每行显示一个环节工作了多久，也能看出哪些环节同时进行。
+
+Reference photographs shown in the tutorial
+Wooden mantel clock reference: https://commons.wikimedia.org/wiki/File:Seth_Thomas_tambour_mantel_clock_ca._1930.jpg

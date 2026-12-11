@@ -1,0 +1,37 @@
+{
+  "attention_pair": {
+    "case": "断角过洪索",
+    "input_policy": "shared prompt and reference directory",
+    "shot_count": 28,
+    "variants": {
+      "dense_pdd8": {
+        "mean_inference_seconds": 32.39983036111308,
+        "median_inference_seconds": 31.898634498007596,
+        "generation_wall_seconds": 971.2910995511338
+      },
+      "pdd8_sol": {
+        "mean_inference_seconds": 22.379064938685456,
+        "median_inference_seconds": 22.054789777845144,
+        "generation_wall_seconds": 692.231223854702
+      }
+    }
+  },
+  "deployment_pair": {
+    "case": "断角过洪索",
+    "input_policy": "shared prompt and reference directory",
+    "shot_count": 28,
+    "variants": {
+      "base50_dense": {
+        "mean_inference_seconds": 136.23060327216186,
+        "median_inference_seconds": 135.0827586269006,
+        "generation_wall_seconds": 1943.270504488144
+      },
+      "pdd8_sol": {
+        "mean_inference_seconds": 31.450659127074427,
+        "median_inference_seconds": 30.630336501053534,
+        "generation_wall_seconds": 490.3182859783992
+      }
+    }
+  },
+  "note": "The two pairs were produced from separate controlled matrices. Compare variants within a pair; do not treat all four videos as one shared-input matrix."
+}
