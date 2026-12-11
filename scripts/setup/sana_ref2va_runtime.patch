@@ -1,0 +1,451 @@
+--- a/models/minimax_h3/H100/adapter.py
++++ b/models/minimax_h3/H100/adapter.py
+@@ -28,6 +28,12 @@
+     "balanced": (1.0, "diag", 10, 2),
+     "aggressive": (1.0, "diag", 10, 2),
+     "fullopt_exact": (1.0, "exact", 10, 2),
++    "fullopt_forced": (1.0, "exact", 10, 2),
++    # PDD8 has only eight transformer evaluations, so no leading step can be
++    # reserved for dense attention. Layer zero remains dense by policy.
++    "pdd8_sol_tau1": (1.0, "diag", 0, 2),
++    "pdd8_sol_tau1_nosink": (1.0, "diag", 0, 2),
++    "pdd8_sol_tau1_5": (1.5, "diag", 0, 2),
+ }
+ 
+ 
+@@ -40,6 +46,7 @@
+     live_tokens: int
+     target_video_start: int
+     prefix_tokens: int
++    text_tokens: int
+     cu_seqlens_host: tuple[int, ...]
+     num_layers: int
+     timestep_max: float | None
+@@ -264,6 +271,7 @@
+         live_tokens=live_tokens,
+         target_video_start=target_video_start,
+         prefix_tokens=target_video_start,
++        text_tokens=len(text),
+         cu_seqlens_host=boundaries,
+         num_layers=int(num_layers),
+         timestep_max=timestep,
+@@ -395,6 +403,16 @@
+     scale: float,
+     thresh_type: str,
+ ) -> None:
++    # Bound correctness-gate work independently of production Ref2VA length.
++    # Running the deliberately dense gate over 60k-100k tokens can leave ranks
++    # in the local kernel for different durations and make the next collective
++    # time out; this sample does not alter production attention.
++    gate_tokens = max(1, int(os.getenv("H3_SOL_GATE_MAX_TOKENS", "2048")))
++    original_tokens = int(q.shape[1])
++    if original_tokens > gate_tokens:
++        q = q[:, :gate_tokens].contiguous()
++        k = k[:, :gate_tokens].contiguous()
++        v = v[:, :gate_tokens].contiguous()
+     shape = (int(q.shape[1]), int(q.shape[2]), int(q.shape[3]))
+     if shape in _STATE.gated_shapes or os.getenv("H3_SOL_CORRECTNESS_GATE", "1") != "1":
+         return
+@@ -427,6 +445,8 @@
+         "real_qkv_correctness_gate",
+         passed=passed,
+         shape=list(q.shape),
++        original_tokens=original_tokens,
++        sampled_tokens=int(q.shape[1]),
+         stats=stats,
+         limits=limits,
+     )
+@@ -549,8 +569,12 @@
+     tau = float(os.getenv("H3_SOL_TAU", "1.0"))
+     thresh_type = os.getenv("H3_SOL_THRESH_TYPE", "exact")
+     policy_name = _validate_sparse_policy(tau, thresh_type)
+-    if os.getenv("H3_SOL_SINK_MODE", "prefix") != "prefix":
+-        raise RuntimeError("H100 MiniMax-H3 requires the full prefix sink")
++    sink_mode = os.getenv("H3_SOL_SINK_MODE", "prefix")
++    if sink_mode not in {"prefix", "text", "none"}:
++        raise RuntimeError(
++            "H3_SOL_SINK_MODE must be prefix, text, or none; "
++            f"got {sink_mode!r}"
++        )
+ 
+     output = torch.zeros_like(q)
+     for raw_start, raw_end in zip(boundaries, boundaries[1:]):
+@@ -564,7 +588,12 @@
+         kb = k[start:end].unsqueeze(0).contiguous()
+         vb = v[start:end].unsqueeze(0).contiguous()
+         sink_start = 0
+-        sink_tokens = context.prefix_tokens
++        if sink_mode == "prefix":
++            sink_tokens = context.prefix_tokens
++        elif sink_mode == "text":
++            sink_tokens = context.text_tokens
++        else:
++            sink_tokens = 0
+         kernel, backend = _kernel_and_backend(q.device)
+         _run_correctness_gate(
+             kernel,
+--- a/models/minimax_h3/H100/profiles.py
++++ b/models/minimax_h3/H100/profiles.py
+@@ -57,6 +57,16 @@
+         cache="none",
+         cache_threshold=0.08,
+     ),
++    "cache_only": RuntimeProfile(
++        name="cache_only",
++        sol_attention=False,
++        tau=1.0,
++        threshold_type="exact",
++        dense_steps=10,
++        dense_layers=2,
++        cache="firstblock",
++        cache_threshold=0.08,
++    ),
+     "quality": RuntimeProfile(
+         name="quality",
+         sol_attention=True,
+@@ -103,6 +113,46 @@
+         cache="firstblock",
+         cache_threshold=0.08,
+     ),
++    "fullopt_forced": RuntimeProfile(
++        name="fullopt_forced",
++        sol_attention=True,
++        tau=1.0,
++        threshold_type="exact",
++        dense_steps=10,
++        dense_layers=2,
++        cache="firstblock",
++        cache_threshold=0.08,
++    ),
++    "pdd8_sol_tau1": RuntimeProfile(
++        name="pdd8_sol_tau1",
++        sol_attention=True,
++        tau=1.0,
++        threshold_type="diag",
++        dense_steps=0,
++        dense_layers=2,
++        cache="none",
++        cache_threshold=0.08,
++    ),
++    "pdd8_sol_tau1_nosink": RuntimeProfile(
++        name="pdd8_sol_tau1_nosink",
++        sol_attention=True,
++        tau=1.0,
++        threshold_type="diag",
++        dense_steps=0,
++        dense_layers=2,
++        cache="none",
++        cache_threshold=0.08,
++    ),
++    "pdd8_sol_tau1_5": RuntimeProfile(
++        name="pdd8_sol_tau1_5",
++        sol_attention=True,
++        tau=1.5,
++        threshold_type="diag",
++        dense_steps=0,
++        dense_layers=2,
++        cache="none",
++        cache_threshold=0.08,
++    ),
+ }
+ 
+ 
+@@ -124,14 +174,30 @@
+         profile = PROFILES[profile_name]
+     except KeyError as exc:
+         raise ValueError(
+-            "H3_SOL_PROFILE must be dense, quality, balanced, aggressive, "
+-            "or fullopt_exact"
++            "H3_SOL_PROFILE must be dense, cache_only, quality, balanced, aggressive, "
++            "fullopt_exact, fullopt_forced, pdd8_sol_tau1, "
++            "pdd8_sol_tau1_nosink, or pdd8_sol_tau1_5"
+         ) from exc
+ 
++    num_gpus = "4"
++    ulysses_degree = "4"
++    experimental_num_gpus = os.environ.get("H3_EXPERIMENTAL_NUM_GPUS")
++    experimental_ulysses = os.environ.get("H3_EXPERIMENTAL_ULYSSES_DEGREE")
++    if experimental_num_gpus is not None or experimental_ulysses is not None:
++        if os.environ.get("H3_ALLOW_EXPERIMENTAL_TOPOLOGY") != "1":
++            raise RuntimeError(
++                "Experimental MiniMax-H3 topology overrides require "
++                "H3_ALLOW_EXPERIMENTAL_TOPOLOGY=1"
++            )
++        num_gpus = experimental_num_gpus or num_gpus
++        ulysses_degree = experimental_ulysses or ulysses_degree
++        if int(num_gpus) <= 0 or int(ulysses_degree) <= 0:
++            raise ValueError("Experimental GPU and Ulysses sizes must be positive")
++
+     values = {
+         "H3_HARDWARE": HARDWARE.name,
+-        "H3_NUM_GPUS": "4",
+-        "H3_ULYSSES_DEGREE": "4",
++        "H3_NUM_GPUS": num_gpus,
++        "H3_ULYSSES_DEGREE": ulysses_degree,
+         "H3_MODEL_REVISION": PINNED_MODEL_REVISION,
+         "H3_OFFLOAD": "0",
+         "H3_TORCH_COMPILE": "0",
+@@ -142,9 +208,13 @@
+         "H3_SOL_THRESH_TYPE": profile.threshold_type,
+         "H3_SOL_DENSE_STEPS": str(profile.dense_steps),
+         "H3_SOL_DENSE_LAYERS": str(profile.dense_layers),
+-        "H3_SOL_SINK_MODE": "prefix",
++        "H3_SOL_SINK_MODE": (
++            "none"
++            if profile.name == "pdd8_sol_tau1_nosink"
++            else "text" if profile.name.startswith("pdd8_sol_") else "prefix"
++        ),
+         "H3_SOL_DENSITY_MODE": "warmup",
+-        "H3_SOL_CORRECTNESS_GATE": "1",
++        "H3_SOL_CORRECTNESS_GATE": "0" if profile.name == "fullopt_forced" else "1",
+         "H3_FIRSTBLOCKCACHE": "1" if profile.cache == "firstblock" else "0",
+         "H3_EASYCACHE": "1" if profile.cache == "easycache" else "0",
+         "H3_CACHE_THRESHOLD": str(profile.cache_threshold),
+--- a/techniques/sparse_backends/sol_attn/interface.py
++++ b/techniques/sparse_backends/sol_attn/interface.py
+@@ -282,7 +282,17 @@
+             dtype=torch.float32,
+         )
+         stream = _stream(q.device)
+-        key = (q.device.index, arch, batch, tokens, heads, kv_splits)
++        # SM100 uses dynamic leading dimensions, so token-count changes do not
++        # require separate compiled kernels for the same batch/head topology.
++        token_compile_key = "dynamic" if arch == (10, 0) else tokens
++        key = (
++            q.device.index,
++            arch,
++            batch,
++            token_compile_key,
++            heads,
++            kv_splits,
++        )
+ 
+         if arch == (8, 9):
+             sink_start_block, sink_end_block = _sink_block_range(
+--- a/techniques/sparse_backends/sol_attn/preprocess.py
++++ b/techniques/sparse_backends/sol_attn/preprocess.py
+@@ -2,6 +2,8 @@
+ 
+ from __future__ import annotations
+ 
++import os
++
+ import torch
+ import triton
+ import triton.language as tl
+@@ -11,6 +13,11 @@
+ BLOCK_SIZE = 64
+ HEAD_DIM = 128
+ THRESHOLD_GROUP_SIZE = 64
++AUTOTUNE_KEY = (
++    ["T"]
++    if os.environ.get("SOL_ATTN_PREPROCESS_AUTOTUNE_BY_TOKEN", "1") == "1"
++    else []
++)
+ 
+ 
+ @triton.autotune(
+@@ -19,7 +26,7 @@
+         for warps in (4, 8)
+         for stages in (1, 2, 3, 4)
+     ],
+-    key=["T"],
++    key=AUTOTUNE_KEY,
+ )
+ @triton.jit
+ def _reduce_kc_kernel(
+@@ -57,7 +64,7 @@
+         for warps in (4, 8)
+         for stages in (1, 2, 3, 4)
+     ],
+-    key=["T"],
++    key=AUTOTUNE_KEY,
+ )
+ @triton.jit
+ def _reduce_vc_kernel(
+@@ -137,7 +144,7 @@
+ 
+ @triton.autotune(
+     configs=[triton.Config({}, num_warps=4, num_stages=2)],
+-    key=["T"],
++    key=AUTOTUNE_KEY,
+ )
+ @triton.jit
+ def _diag_threshold_kernel(
+--- /dev/null
++++ b/models/minimax_h3/GB200/__init__.py
+@@ -0,0 +1,5 @@
++"""Registered MiniMax-H3 Ref2VA runtime for four GB200 GPUs."""
++
++from .profiles import HARDWARE, PROFILES
++
++__all__ = ["HARDWARE", "PROFILES"]
+--- /dev/null
++++ b/models/minimax_h3/GB200/profiles.py
+@@ -0,0 +1,107 @@
++"""Locked SGLang Ref2VA profiles for GB200 NVLink domains."""
++
++from __future__ import annotations
++
++import os
++
++from ..H100.profiles import (
++    PINNED_MODEL_REVISION,
++    PINNED_SGLANG_MODEL_SHA256,
++    PROFILES,
++    HardwareProfile,
++    RuntimeProfile,
++)
++
++PINNED_IMAGE = (
++    "docker://lmsysorg/sglang@sha256:"
++    "71145ca99ebc458265e93cebd00b52bb9f419f052e7d0de09a54fa0f72fed888"
++)
++
++HARDWARE = HardwareProfile(
++    name="gb200",
++    display_name="4x GB200 GPU",
++    capability=(10, 0),
++    sol_backend="cute_sm100",
++)
++
++
++def _locked_env(name: str, value: str) -> None:
++    current = os.environ.get(name)
++    if current is not None and current != value:
++        raise RuntimeError(
++            f"{name} is locked by the selected MiniMax-H3 GB200 profile: "
++            f"expected {value!r}, got {current!r}"
++        )
++    os.environ[name] = value
++
++
++def configure_runtime() -> tuple[HardwareProfile, RuntimeProfile]:
++    profile_name = os.environ.get("H3_SOL_PROFILE", "dense").strip().lower()
++    try:
++        profile = PROFILES[profile_name]
++    except KeyError as exc:
++        raise ValueError(f"unknown MiniMax-H3 GB200 profile: {profile_name!r}") from exc
++
++    num_gpus = "4"
++    ulysses_degree = "4"
++    experimental_num_gpus = os.environ.get("H3_EXPERIMENTAL_NUM_GPUS")
++    experimental_ulysses = os.environ.get("H3_EXPERIMENTAL_ULYSSES_DEGREE")
++    if experimental_num_gpus is not None or experimental_ulysses is not None:
++        if os.environ.get("H3_ALLOW_EXPERIMENTAL_TOPOLOGY") != "1":
++            raise RuntimeError(
++                "Experimental MiniMax-H3 topology overrides require "
++                "H3_ALLOW_EXPERIMENTAL_TOPOLOGY=1"
++            )
++        num_gpus = experimental_num_gpus or num_gpus
++        ulysses_degree = experimental_ulysses or ulysses_degree
++        if int(num_gpus) <= 0 or int(ulysses_degree) <= 0:
++            raise ValueError("Experimental GPU and Ulysses sizes must be positive")
++
++    values = {
++        "H3_HARDWARE": HARDWARE.name,
++        "H3_NUM_GPUS": num_gpus,
++        "H3_ULYSSES_DEGREE": ulysses_degree,
++        "H3_MODEL_REVISION": PINNED_MODEL_REVISION,
++        "H3_OFFLOAD": "0",
++        "H3_TORCH_COMPILE": "0",
++        "H3_REORDER": "0",
++        "H3_POLICY_NAME": profile.name,
++        "H3_SOL_ATTN": "1" if profile.sol_attention else "0",
++        "H3_SOL_TAU": str(profile.tau),
++        "H3_SOL_THRESH_TYPE": profile.threshold_type,
++        "H3_SOL_DENSE_STEPS": str(profile.dense_steps),
++        "H3_SOL_DENSE_LAYERS": str(profile.dense_layers),
++        "H3_SOL_SINK_MODE": (
++            "none"
++            if profile.name == "pdd8_sol_tau1_nosink"
++            else "text" if profile.name.startswith("pdd8_sol_") else "prefix"
++        ),
++        "H3_SOL_DENSITY_MODE": "warmup",
++        "H3_SOL_CORRECTNESS_GATE": "0" if profile.name == "fullopt_forced" else "1",
++        "H3_FIRSTBLOCKCACHE": "1" if profile.cache == "firstblock" else "0",
++        "H3_EASYCACHE": "1" if profile.cache == "easycache" else "0",
++        "H3_CACHE_THRESHOLD": str(profile.cache_threshold),
++        "H3_EASYCACHE_THRESHOLD": str(profile.cache_threshold),
++        "H3_EASYCACHE_RETAIN_STEPS": str(profile.easycache_retain_steps),
++        "H3_EASYCACHE_COOLDOWN_STEPS": str(profile.easycache_cooldown_steps),
++        "H3_EASYCACHE_MAX_HITS": str(profile.easycache_max_hits),
++        "H3_EXPECTED_SOL_BACKEND": HARDWARE.sol_backend,
++        "H3_SOL_GATE_MAX_ABS": "0.25",
++        "SOL_ATTN_STRICT": "1",
++        "TORCH_CUDA_ARCH_LIST": "10.0",
++    }
++    for name, value in values.items():
++        _locked_env(name, value)
++    return HARDWARE, profile
++
++
++__all__ = [
++    "HARDWARE",
++    "PINNED_IMAGE",
++    "PINNED_MODEL_REVISION",
++    "PINNED_SGLANG_MODEL_SHA256",
++    "PROFILES",
++    "HardwareProfile",
++    "RuntimeProfile",
++    "configure_runtime",
++]
+--- /dev/null
++++ b/models/minimax_h3/GB200/registration.py
+@@ -0,0 +1,56 @@
++"""Register the SGLang Ref2VA adapter with GB200/SM100 safety checks."""
++
++from __future__ import annotations
++
++import hashlib
++import importlib.util
++from pathlib import Path
++
++import torch
++
++from .profiles import (
++    PINNED_SGLANG_MODEL_SHA256,
++    HardwareProfile,
++    RuntimeProfile,
++    configure_runtime,
++)
++
++UPSTREAM_MODEL_MODULE = "sglang.multimodal_gen.runtime.models.dits.minimax_h3"
++
++
++def _verify_upstream_model() -> Path:
++    spec = importlib.util.find_spec(UPSTREAM_MODEL_MODULE)
++    if spec is None or spec.origin is None:
++        raise RuntimeError(f"Pinned SGLang module is unavailable: {UPSTREAM_MODEL_MODULE}")
++    path = Path(spec.origin)
++    actual = hashlib.sha256(path.read_bytes()).hexdigest()
++    if actual != PINNED_SGLANG_MODEL_SHA256:
++        raise RuntimeError(
++            f"Unexpected SGLang MiniMax-H3 source: {actual}; "
++            f"expected {PINNED_SGLANG_MODEL_SHA256}"
++        )
++    return path
++
++
++def register_runtime() -> tuple[HardwareProfile, RuntimeProfile]:
++    hardware, profile = configure_runtime()
++    if not torch.cuda.is_available():
++        raise RuntimeError("MiniMax-H3 GB200 runtime requires CUDA")
++    capability = tuple(torch.cuda.get_device_capability())
++    if capability != hardware.capability:
++        raise RuntimeError(
++            f"MiniMax-H3 GB200 runtime requires SM100 {hardware.capability}, got {capability}"
++        )
++    _verify_upstream_model()
++    if not profile.sol_attention and profile.cache == "none":
++        return hardware, profile
++
++    from ..H100.model import MiniMaxH3DiTModel
++    from sglang.multimodal_gen.runtime.models.registry import ModelRegistry
++
++    ModelRegistry.register_model("MiniMaxH3DiTModel", MiniMaxH3DiTModel)
++    ModelRegistry.register_model("MiniMaxH3Transformer3DModel", MiniMaxH3DiTModel)
++    return hardware, profile
++
++
++__all__ = ["register_runtime"]

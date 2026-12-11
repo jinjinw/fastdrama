@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FastDrama</title>
+    <link rel="stylesheet" href="/app.css?v=20261202-english-controls" />
+    <link rel="stylesheet" href="/studio-v2.css?v=20261210-voice-card" />
+    <link rel="stylesheet" href="/series.css?v=20261127-editor-and-resume" />
+  </head>
+  <body class="libtv-workspace left-open agent-open">
+    <header class="topbar">
+      <div class="brand-zone">
+        <div class="brand-mark" aria-hidden="true">FD</div>
+        <div class="brand-copy">
+          <h1>FastDrama</h1>
+          <div id="activeRun" class="subtle" data-ui-text="未加载项目">未加载项目</div>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <label class="config-control">
+          <span data-ui-text="生成模式">生成模式</span>
+          <select id="configSelect" aria-label="生成模式" data-ui-aria-label="生成模式"></select>
+        </label>
+        <details id="credentialsMenu" class="credentials-menu" name="studio-toolbar-menu">
+          <summary data-ui-text="连接设置">连接设置</summary>
+          <div class="credentials-popover">
+            <label><span data-ui-text="模型 API">模型 API</span><input id="apiKeyInput" type="password" autocomplete="off" placeholder="使用服务端配置" data-ui-placeholder="使用服务端配置"/></label>
+            <label>ElevenLabs API<input id="ttsApiKeyInput" type="password" autocomplete="off" placeholder="使用服务端配置" data-ui-placeholder="使用服务端配置"/></label>
+          </div>
+        </details>
+        <button id="assetWorkspaceBtn" type="button" data-ui-text="素材">素材</button>
+        <button id="videoWorkspaceBtn" type="button" data-ui-text="成片">成片</button>
+        <button id="languageToggle" type="button" aria-label="切换语言" aria-pressed="false">
+          <span lang="zh-CN" data-language="zh">中</span><span aria-hidden="true">/</span><span lang="en" data-language="en">EN</span>
+        </button>
+        <div class="refresh-control">
+          <button id="refreshRunsBtn" class="refresh-button" type="button" title="刷新项目和状态" aria-label="刷新项目和状态" data-ui-title="刷新项目和状态" data-ui-aria-label="刷新项目和状态">
+            <span class="refresh-button-icon" aria-hidden="true">↻</span>
+          </button>
+          <span id="refreshRunsFeedback" class="refresh-feedback" role="status" aria-live="polite"></span>
+        </div>
+      </div>
+    </header>
+    <div id="workspaceNotice" class="workspace-notice hidden" role="status">
+      <span></span>
+      <button id="openCopyBtn" type="button" hidden data-ui-text="打开副本">打开副本</button>
+      <button id="workspaceNoticeCloseBtn" type="button" aria-label="关闭提示" data-ui-aria-label="关闭提示">×</button>
+    </div>
+
+    <main class="workspace">
+      <aside class="left-pane" aria-label="项目库" data-ui-aria-label="项目库">
+        <div class="drawer-bar">
+          <div><strong data-ui-text="项目库">项目库</strong></div>
+          <button id="leftPanelCloseBtn" type="button" aria-label="收起项目面板" data-ui-aria-label="收起项目面板" data-ui-text="收起">收起</button>
+        </div>
+        <input id="runIdInput" type="hidden" />
+        <input id="shotCountInput" type="hidden" />
+
+        <section class="panel runs-panel">
+          <div class="series-library-actions">
+            <button id="seriesLibraryBtn" type="button" data-ui-text="剧集与共享素材">剧集与共享素材</button>
+          </div>
+          <input id="runSearch" class="library-search" type="search"
+            aria-label="搜索项目" placeholder="搜索项目或剧集" data-ui-aria-label="搜索项目" data-ui-placeholder="搜索项目或剧集"/>
+          <div id="runsList" class="runs-list"></div>
+        </section>
+      </aside>
+
+      <div id="leftPanelResizer" class="panel-resizer panel-resizer-left" role="separator" aria-label="调整项目栏宽度" aria-orientation="vertical" title="拖动调整项目栏宽度" tabindex="0" data-ui-aria-label="调整项目栏宽度" data-ui-title="拖动调整项目栏宽度"></div>
+
+      <section class="center-pane">
+        <div class="canvas-toolbar">
+          <nav class="workspace-mode-switch" aria-label="工作模式" data-ui-aria-label="工作模式">
+            <button class="tab workspace-mode active" data-tab="workflow" type="button" data-ui-text="画布">画布</button>
+            <button class="tab workspace-mode" data-tab="shots" type="button" data-ui-text="故事版">故事版</button>
+          </nav>
+          <span class="canvas-toolbar-divider" aria-hidden="true"></span>
+          <details id="canvasAddNodeMenu" class="canvas-add-node-menu" name="studio-toolbar-menu">
+            <summary title="新增节点" aria-label="新增节点" data-ui-title="新增节点" data-ui-aria-label="新增节点">＋</summary>
+            <div class="canvas-add-node-popover" role="menu">
+              <strong data-ui-text="新增生产节点">新增生产节点</strong>
+              <button type="button" data-add-production-node="subject" data-ui-text="角色">角色</button>
+              <button type="button" data-add-production-node="prop" data-ui-text="道具">道具</button>
+              <button type="button" data-add-production-node="scene" data-ui-text="场景">场景</button>
+              <button type="button" data-add-production-node="shot" data-ui-text="分镜">分镜</button>
+            </div>
+          </details>
+          <div class="canvas-inspector-menu">
+            <button id="canvasInspectorBtn" type="button" popovertarget="canvasInspectorMenu" data-ui-text="检查器">检查器</button>
+            <div id="canvasInspectorMenu" class="workspace-popover canvas-inspector-popover" popover role="group" aria-label="检查器" data-ui-aria-label="检查器">
+              <button class="tab" data-tab="overview" type="button" data-ui-text="项目概览">项目概览</button>
+              <button class="tab" data-tab="subjects" type="button" data-ui-text="角色设定">角色设定</button>
+              <button class="tab" data-tab="props" type="button" data-ui-text="道具设定">道具设定</button>
+              <button class="tab" data-tab="scenes" type="button" data-ui-text="场景设定">场景设定</button>
+              <button class="tab mobile-workspace-link" data-tab="assets" type="button" data-ui-text="素材">素材</button>
+              <button class="tab mobile-workspace-link" data-tab="videos" type="button" data-ui-text="成片">成片</button>
+              <button id="projectDiagnosticsBtn" type="button" aria-haspopup="dialog" aria-controls="projectDiagnostics" data-ui-text="诊断" disabled>诊断</button>
+            </div>
+          </div>
+          <button id="savePlanBtn" class="plan-save-control hidden" type="button" data-ui-text="已保存">已保存</button>
+          <button id="discardPlanBtn" class="plan-save-control hidden" type="button" data-ui-text="撤回未保存修改">撤回未保存修改</button>
+        </div>
+
+        <div id="emptyState" class="empty-state" data-ui-text="正在加载创作画布">正在加载创作画布</div>
+
+        <form id="editorForm" class="editor hidden">
+          <section id="tab-overview" class="tab-panel"></section>
+          <section id="tab-subjects" class="tab-panel hidden"></section>
+          <section id="tab-props" class="tab-panel hidden"></section>
+          <section id="tab-scenes" class="tab-panel hidden"></section>
+          <section id="tab-shots" class="tab-panel hidden"></section>
+          <section id="tab-workflow" class="tab-panel hidden"></section>
+          <section id="tab-assets" class="tab-panel hidden">
+            <div class="asset-workspace">
+              <div id="assetDetail" class="asset-detail" data-ui-text="生成图片后可在这里查看、重生成或上传替换。">生成图片后可在这里查看、重生成或上传替换。</div>
+              <div id="assetGrid" class="asset-grid"></div>
+            </div>
+          </section>
+          <section id="tab-videos" class="tab-panel hidden"></section>
+        </form>
+
+        <div class="canvas-bottom-toolbar" aria-label="画布控制" data-ui-aria-label="画布控制">
+          <button id="canvasZoomOutBtn" type="button" title="缩小" data-ui-title="缩小">−</button>
+          <span id="canvasZoomLabel">100%</span>
+          <button id="canvasZoomInBtn" type="button" title="放大" data-ui-title="放大">+</button>
+          <button id="canvasFitBtn" type="button" title="适配画布宽度" data-ui-title="适配画布宽度" data-ui-text="适配">适配</button>
+          <span class="canvas-toolbar-divider"></span>
+          <button id="canvasRunAllBtn" class="canvas-run-all" type="button" data-ui-text="生成成片">生成成片</button>
+        </div>
+      </section>
+
+      <button id="leftPanelReopenBtn" class="panel-reopen panel-reopen-left" type="button" aria-label="打开项目栏" data-ui-aria-label="打开项目栏" data-ui-text="项目 ›">项目 ›</button>
+      <button id="agentPanelReopenBtn" class="panel-reopen panel-reopen-right" type="button" aria-label="打开 Agent 栏" data-ui-aria-label="打开 Agent 栏">‹ Agent</button>
+
+      <div id="agentPanelResizer" class="panel-resizer panel-resizer-right" role="separator" aria-label="调整 Agent 栏宽度" aria-orientation="vertical" title="拖动调整 Agent 栏宽度" tabindex="0" data-ui-aria-label="调整 Agent 栏宽度" data-ui-title="拖动调整 Agent 栏宽度"></div>
+
+      <aside class="right-pane">
+        <div class="drawer-bar right-drawer-bar">
+          <div class="agent-drawer-identity">
+            <div class="agent-avatar" aria-hidden="true">AI</div>
+            <div><strong>Agent</strong><span id="agentSubtitle" data-ui-text="正在连接会话">正在连接会话</span></div>
+          </div>
+          <div class="agent-drawer-actions">
+            <button id="agentStatusBtn" type="button" popovertarget="projectStatus" data-ui-text="状态">状态</button>
+            <div id="projectStatus" class="workspace-popover project-status" popover role="status"></div>
+            <button id="agentHistoryBtn" type="button" aria-expanded="false" aria-controls="agentSessionHistory" data-ui-text="历史">历史</button>
+            <button id="agentNewSessionBtn" type="button" data-ui-text="新会话">新会话</button>
+            <button id="agentPanelCloseBtn" type="button" aria-label="关闭 Agent 面板" data-ui-aria-label="关闭 Agent 面板" data-ui-text="关闭">关闭</button>
+          </div>
+        </div>
+        <section id="agentSessionHistory" class="agent-session-history hidden" aria-label="历史会话" data-ui-aria-label="历史会话">
+          <div class="agent-session-history-head"><strong data-ui-text="历史会话">历史会话</strong><button id="agentHistoryCloseBtn" type="button" data-ui-text="关闭">关闭</button></div>
+          <input id="sessionSearch" class="library-search" type="search"
+            aria-label="搜索历史会话" placeholder="搜索项目或对话内容" data-ui-aria-label="搜索历史会话" data-ui-placeholder="搜索项目或对话内容"/>
+          <div id="agentSessionHistoryList" class="agent-session-history-list"><div class="subtle" data-ui-text="正在加载…">正在加载…</div></div>
+        </section>
+        <section class="panel agent-panel">
+          <div id="agentSkills" class="agent-skills" aria-label="当前创作技能" data-ui-aria-label="当前创作技能"></div>
+          <div id="agentConversation" class="agent-conversation">
+            <div id="agentProgress" class="agent-progress"></div>
+            <button id="stopJobBtn" class="danger stop-job hidden" type="button" data-ui-text="停止当前任务">停止当前任务</button>
+            <div id="agentMessages" class="agent-messages"></div>
+          </div>
+          <div id="agentAttachmentList" class="agent-attachments"></div>
+          <div id="agentAssetPicker" class="workspace-popover agent-asset-picker" popover role="group" aria-label="项目素材选择器" data-ui-aria-label="项目素材选择器"></div>
+          <div class="agent-command-bar">
+            <button id="agentToolsButton" class="agent-tools-button" type="button" popovertarget="agentToolsMenu" data-ui-text="分步制作">分步制作</button>
+            <div id="agentToolsMenu" class="workspace-popover agent-tool-menu-grid" popover role="group" aria-label="分步制作" data-ui-aria-label="分步制作">
+              <button type="button" data-agent-command="生成策划" data-ui-text="生成策划">生成策划</button>
+              <button type="button" data-agent-command="生成主体图" data-agent-stage="subjects" data-ui-text="主体图">主体图</button>
+              <button type="button" data-agent-command="生成道具图" data-agent-stage="props" data-ui-text="道具图">道具图</button>
+              <button type="button" data-agent-command="生成场景图" data-agent-stage="scenes" data-ui-text="场景图">场景图</button>
+              <button type="button" data-agent-command="生成分镜图" data-agent-stage="storyboards" data-ui-text="分镜图">分镜图</button>
+              <button type="button" data-agent-command="生成片段视频" data-agent-stage="clips" data-ui-text="片段视频">片段视频</button>
+              <button type="button" data-agent-command="最终拼接" data-agent-stage="final" data-ui-text="最终拼接">最终拼接</button>
+            </div>
+          </div>
+          <div class="agent-compose">
+            <input id="agentFileInput" class="hidden" type="file" accept=".pdf,.txt,.md,.json,.csv,.srt,application/pdf,text/plain,text/markdown" multiple />
+            <input id="agentImageInput" class="hidden" type="file" accept="image/jpeg,image/png,image/webp" multiple />
+            <textarea id="agentInput" rows="2" placeholder="描述你想制作或修改的内容" data-ui-placeholder="描述你想制作或修改的内容"></textarea>
+            <div class="agent-compose-actions">
+              <button id="agentSendBtn" class="primary" type="button" data-ui-text="发送">发送</button>
+              <button id="stopAgentBtn" class="danger hidden" type="button" data-ui-text="停止生成">停止生成</button>
+            </div>
+            <div class="agent-compose-tools">
+              <button id="agentAttachBtn" class="agent-attach-button" type="button" title="添加 PDF 或文本文件" aria-label="添加文档" data-ui-title="添加 PDF 或文本文件" data-ui-aria-label="添加文档" data-ui-text="附件">附件</button>
+              <button id="agentImageBtn" class="agent-attach-button" type="button" title="上传角色、场景或画风参考图" aria-label="上传参考图" data-ui-title="上传角色、场景或画风参考图" data-ui-aria-label="上传参考图" data-ui-text="上传参考图">上传参考图</button>
+              <button id="agentAssetBtn" class="agent-attach-button" type="button" popovertarget="agentAssetPicker" title="选择项目图片、视频或音频" aria-label="选择项目素材" data-ui-title="选择项目图片、视频或音频" data-ui-aria-label="选择项目素材" data-ui-text="素材">素材</button>
+              <span data-ui-text="Ctrl/⌘ + Enter 发送">Ctrl/⌘ + Enter 发送</span>
+            </div>
+          </div>
+        </section>
+      </aside>
+    </main>
+
+    <dialog id="projectDiagnostics" class="project-diagnostics" aria-labelledby="projectDiagnosticsTitle">
+      <header class="project-diagnostics-header">
+        <h2 id="projectDiagnosticsTitle" data-ui-text="项目诊断">项目诊断</h2>
+        <form method="dialog">
+          <button type="submit" data-ui-text="关闭" autofocus>关闭</button>
+        </form>
+      </header>
+      <div class="project-diagnostics-content">
+        <div id="diagnosticsNotice" role="status" class="subtle"></div>
+        <div id="apiUsageDetails" class="api-usage-details"></div>
+        <div id="jobTimeline" class="job-timeline"></div>
+        <details class="raw-log">
+          <summary data-ui-text="调试日志">调试日志</summary>
+          <pre id="jobLog" class="log"></pre>
+        </details>
+      </div>
+    </dialog>
+
+  <script src="/vendor/markdown-it-15.0.3.min.js"></script>
+  <script src="/agent-markdown.js?v=20261120"></script>
+  <script src="/i18n.js?v=20261210-voice-card"></script>
+  <script src="/app.js?v=20261210-voice-card"></script>
+  <script src="/series.js?v=20261201-ui-live-language"></script>
+  </body>
+</html>

@@ -1,0 +1,62 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.venv-*/
+.venv
+.venv-*
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Credentials and machine-local configuration
+.env
+.env.*
+!.env.example
+api.env
+api.env.*
+!api.env.example
+
+# Runtime state and generated media
+.local/
+outputs/
+requests/
+run/
+pids/
+logs/
+.shortdrama_agent_state/
+artifacts/
+cover/
+datasets/
+experiments/
+exports/
+inputs/
+lustre/
+*.log
+*.pid
+slurm-*.out
+
+# Downloaded runtimes, models, and large local containers
+containers/
+containers
+models/*
+!models/README.md
+checkpoints/
+third_party/*
+!third_party/README.md
+.local-tools/
+.pdd-python-overrides/
+.local-tools
+.pdd-python-overrides
+tools/cloudflared*
+
+# Editors and operating systems
+.claude/
+.DS_Store
+.idea/
+.vscode/
+*~

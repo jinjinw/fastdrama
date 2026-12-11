@@ -1,0 +1,66 @@
+.left-pane .runs-panel { grid-template-rows: auto auto minmax(0, 1fr); }
+.left-pane .runs-list { height: auto; display: block; }
+.runs-list > .run-row { margin: 6px 0; }
+.series-library-actions { padding: 0 0 12px; }
+.series-library-actions button { width: 100%; text-align: left; }
+.run-library-label { display: flex; align-items: center; justify-content: space-between; margin: 17px 4px 7px; color: #9baaa1; font-size: 12px; font-weight: 650; letter-spacing: .06em; }
+.run-library-label:first-child { margin-top: 2px; }
+.run-library-label span { color: #728078; font-size: 11px; font-weight: 400; letter-spacing: 0; }
+.run-series { margin: 0 0 9px; border: 1px solid #303e35; border-radius: 10px; background: #151d19; overflow: hidden; }
+.run-series.contains-active { border-color: #57705d; }
+.run-series > summary { display: flex; gap: 9px; align-items: center; padding: 12px 10px; cursor: pointer; list-style: none; }
+.run-series > summary::-webkit-details-marker { display: none; }
+.run-series > summary:hover { background: #1b2720; }
+.run-series > summary:focus-visible { outline: 2px solid #a8c5aa; outline-offset: -3px; }
+.run-series-chevron { color: #9bb5a0; font-size: 22px; line-height: 1; transition: transform 120ms ease; }
+.run-series[open] .run-series-chevron { transform: rotate(90deg); }
+.run-series-heading { display: grid; min-width: 0; gap: 5px; }
+.run-series-heading strong { color: #dce8de; font-size: 13px; line-height: 1.55; font-weight: 650; overflow-wrap: anywhere; }
+.run-series-heading small { color: #92a698; font-size: 11px; font-weight: 400; }
+.run-series-episodes { margin-left: 17px; padding-left: 6px; border-left: 1px solid #3d5142; }
+.run-series .run-item { padding-left: 9px; }
+.run-series .run-title { font-size: 12px; }
+.run-episode-number { display: inline-block; margin-bottom: 4px; color: #abc9af; font-size: 11px; }
+.run-series .run-meta { font-size: 10px; }
+.run-series-manage { display: block; width: calc(100% - 28px); margin: 7px 9px 10px 19px; padding: 7px 9px; border: 1px solid #33483a; border-radius: 6px; color: #afc8b4; background: #1a2820; font-size: 11px; text-align: left; }
+.run-series-manage:hover { background: #263b2c; }
+.run-series-empty, .run-library-warning { margin: 8px; color: #96a99c; font-size: 12px; line-height: 1.6; }
+.series-dialog { width: min(1080px, 94vw); max-height: 88vh; padding: 0; border: 1px solid #d8ded6; border-radius: 18px; background: #f6f8f3; color: #243526; box-shadow: 0 24px 100px #14241640; }
+.series-dialog::backdrop { background: #10221970; backdrop-filter: blur(3px); }
+.series-dialog header { display: flex; align-items: center; justify-content: space-between; padding: 20px 24px; border-bottom: 1px solid #d8ded6; }
+.series-dialog h2, .series-dialog h3 { margin: 0 0 8px; }
+.series-dialog button { color: #243526; background: #fff; border: 1px solid #c4d1be; }
+.series-dialog button:hover { background: #e8f0e1; }
+.series-dialog header h2 { margin: 0; font-size: 20px; }
+.series-layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); min-height: 480px; }
+.series-sidebar { padding: 18px; border-right: 1px solid #d8ded6; }
+.series-sidebar > button { width: 100%; margin-bottom: 12px; }
+.series-list { display: flex; flex-direction: column; gap: 8px; }
+.series-list button { flex: 0 0 auto; text-align: left; padding: 12px; overflow-wrap: anywhere; }
+.series-list button.active { border-color: #4c7b47; background: #e2efd8; }
+.series-list small { display: block; margin-top: 5px; opacity: .7; }
+.series-content { padding: 24px; overflow: auto; max-height: calc(88vh - 80px); }
+.series-dialog form { display: grid; gap: 14px; }
+.series-dialog label { display: grid; gap: 7px; font-size: 13px; }
+.series-dialog input:not([type=checkbox]), .series-dialog textarea, .series-dialog select { width: 100%; min-width: 0; box-sizing: border-box; background: #fff; border: 1px solid #c9d5c5; color: #243526; border-radius: 8px; padding: 11px; font: inherit; resize: vertical; }
+.series-check { display: flex !important; align-items: flex-start; gap: 9px !important; }
+.series-dialog .series-check input[type=checkbox] { appearance: auto; flex: 0 0 16px; width: 16px; min-width: 16px; height: 16px; min-height: 16px; padding: 0; margin: 2px 0 0; accent-color: #4c7b47; }
+.series-dialog p { line-height: 1.65; white-space: pre-wrap; }
+.series-muted { color: #63745f; font-size: 13px; }
+.series-error { color: #a52727; white-space: pre-wrap; padding: 10px 24px; }
+.series-status { border-bottom: 1px solid #d8ded6; color: #41583d; padding: 10px 24px; font-size: 13px; }
+.series-toolbar { display: flex; gap: 10px; margin: 18px 0; flex-wrap: wrap; }
+.series-toolbar button.active { background: #e2efd8; border-color: #4c7b47; }
+.series-episodes { display: grid; gap: 10px; }
+.series-episode { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 15px; background: white; border: 1px solid #d8ded6; border-radius: 12px; overflow-wrap: anywhere; }
+.series-episode span, .series-episode small { display: block; }
+.series-episode small { margin-top: 6px; color: #63745f; }
+.series-new-episode { margin-top: 22px; padding-top: 20px; border-top: 1px solid #d8ded6; }
+.series-assets { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 14px; }
+.series-asset { padding: 10px; background: white; border: 1px solid #d8ded6; border-radius: 12px; overflow: hidden; }
+.series-asset img { width: 100%; height: 115px; object-fit: contain; background: #ecf0e9; border-radius: 7px; }
+.series-asset strong { display: block; margin: 9px 0 4px; }
+.series-asset audio { width: 100%; height: 30px; margin-top: 8px; }
+.series-publish { margin: 16px 0 20px; padding: 14px; border: 1px solid #d8ded6; border-radius: 10px; display: grid; gap: 12px; }
+.series-reuse-badge { display: block; margin: 4px 12px 8px; color: #9ddbad; font-size: 11px; }
+@media(max-width: 680px) { .series-layout { grid-template-columns: 1fr; } .series-sidebar { border-right: none; border-bottom: 1px solid #d8ded6; } .series-content { padding: 16px; } .series-list { max-height: 130px; overflow: auto; } }

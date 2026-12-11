@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shortdrama-pipeline"
+version = "0.1.0"
+description = "Agent pipeline for planning, asset generation, storyboard images, i2v clips, and final short-drama assembly."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+dependencies = [
+  "CairoSVG>=2.7,<3",
+  "imageio-ffmpeg>=0.6,<0.7",
+  "numpy>=1.26,<3",
+  "Pillow>=12,<13",
+  "pypdf>=5,<7",
+  "requests>=2.32,<3",
+]
+
+[project.scripts]
+shortdrama = "shortdrama_pipeline.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["shortdrama_pipeline*"]
+
+[tool.setuptools.package-data]
+shortdrama_pipeline = ["web/*", "web/vendor/*", "skills/**/*.md"]

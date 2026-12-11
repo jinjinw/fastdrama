@@ -1,0 +1,119 @@
+{
+  "ui": {
+    "name": "Cloud Video · HappyWan",
+    "description": "Hosted video and native dialogue through Alibaba Cloud Model Studio."
+  },
+  "llm": {
+    "endpoint": "${SHORTDRAMA_LLM_ENDPOINT:-}",
+    "api_style": "${SHORTDRAMA_LLM_API_STYLE:-responses}",
+    "model": "${SHORTDRAMA_LLM_MODEL:-}",
+    "api_key_env": "${SHORTDRAMA_LLM_API_KEY_ENV:-SHORTDRAMA_PROVIDER_API_KEY}"
+  },
+  "agent": {
+    "provider": "openai-tools",
+    "max_tokens": 2048,
+    "stream": true,
+    "timeout_seconds": 120
+  },
+  "planner": {
+    "incremental_canvas_planning": true,
+    "screenplay_planning_mode": "scene_first",
+    "screenplay_dialogue_realization": false,
+    "dialogue_story_review_mode": "acceptance",
+    "dialogue_allow_production_quality_warnings": true,
+    "target_aspect_ratio": "16:9",
+    "native_dialogue": true,
+    "shot_count": 12,
+    "shot_count_mode": "auto",
+    "shot_count_min": 6,
+    "shot_count_max": 24,
+    "response_format_json": true,
+    "max_tokens": 16000,
+    "timeout_seconds": 180
+  },
+  "image": {
+    "provider": "openai-compatible-image",
+    "endpoint": "${SHORTDRAMA_IMAGE_ENDPOINT:-}",
+    "model": "${SHORTDRAMA_IMAGE_MODEL:-}",
+    "api_key_env": "${SHORTDRAMA_IMAGE_API_KEY_ENV:-SHORTDRAMA_PROVIDER_API_KEY}",
+    "max_reference_images": 8,
+    "extension": ".png"
+  },
+  "evaluation": {
+    "enabled": true,
+    "semantic_enabled": true,
+    "semantic_endpoint": "${SHORTDRAMA_VISION_ENDPOINT:-}",
+    "semantic_model": "${SHORTDRAMA_VISION_MODEL:-}",
+    "semantic_api_key_env": "${SHORTDRAMA_VISION_API_KEY_ENV:-SHORTDRAMA_PROVIDER_API_KEY}",
+    "fail_on_exhausted_retries": false
+  },
+  "tts": {
+    "provider": "elevenlabs",
+    "extension": ".mp3",
+    "output_format": "mp3_44100_128"
+  },
+  "i2v": {
+    "provider": "happywan-video",
+    "model": "happywan",
+    "api_key_env": "DASHSCOPE_API_KEY",
+    "endpoint": "${HAPPYWAN_API_ENDPOINT:-}",
+    "reference_mode": "first_frame",
+    "min_duration_seconds": 4,
+    "max_duration_seconds": 8,
+    "reference_image_max_side": 1024,
+    "options": {
+      "resolution": "720P"
+    },
+    "extension": ".mp4",
+    "width": 1280,
+    "height": 720,
+    "fps": 24,
+    "native_audio": true,
+    "native_dialogue": true,
+    "subtitle_mode": "burn",
+    "subtitle_bilingual": true,
+    "font_name": "Noto Sans CJK SC",
+    "dialogue_duration_policy": {
+      "enabled": true,
+      "min_seconds": 4,
+      "max_seconds": 8
+    },
+    "dialogue_quality_assurance": {
+      "enabled": true,
+      "provider": "elevenlabs_scribe",
+      "model_id": "scribe_v1",
+      "api_key_env": "ELEVENLABS_API_KEY",
+      "max_retries": 2,
+      "fail_on_exhausted_retries": false
+    },
+    "max_parallel_workers": 2,
+    "postprocess_workers": 4,
+    "poll_interval_seconds": 15
+  },
+  "intro": {
+    "enabled": true,
+    "mode": "dynamic_sequence_i2v",
+    "max_keyframes": 4,
+    "dynamic_min_generation_seconds": 4,
+    "title_card_seconds": 3,
+    "narration_audio_enabled": true
+  },
+  "background_music": {
+    "enabled": true,
+    "provider": "elevenlabs-music",
+    "api_key_env": "ELEVENLABS_API_KEY"
+  },
+  "joiner": {
+    "provider": "ffmpeg",
+    "mode": "hard_cut",
+    "extension": ".mp4",
+    "width": 1280,
+    "height": 720,
+    "srun": {
+      "enabled": false
+    }
+  },
+  "pipeline": {
+    "storyboard_clip_streaming": true
+  }
+}
