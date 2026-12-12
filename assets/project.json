@@ -1,7 +1,7 @@
 {
   "title": "FastDrama: Accelerating End-to-End Short-Drama Generation via Dependency-Aware Orchestration and Efficient Shot Inference Engine",
   "authors": "",
-  "source_sha256": "c9f8a32af08215a74d5370dbff9fc1c26806f2b16ed6611fad2dc331cfe89e20",
+  "source_sha256": "f3535691a717fda276107304b827e7c59c867520095fbc99562c7fef2d3d6325",
   "metrics": {
     "overall": "9.90×",
     "scheduling": "3.01×",
