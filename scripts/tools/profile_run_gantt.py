@@ -1754,25 +1754,17 @@ def main() -> None:
             for start, end in row.get("wait_segments", []):
                 start_x, end_x = x(start), x(end)
                 wait_row += end - start
-                reasons = {
-                    (detail.get("reason"),
-                     english_wait_reasons.get(detail.get("reason"), "Waiting") if english else detail["label"])
+                descriptions = {
+                    english_wait_reasons.get(detail.get("reason"), "Waiting")
+                    if english else detail["label"]
                     for detail in row.get("wait_details", [])
                     if min(end, detail["end"]) > max(start, detail["start"])
                 }
-                description = " / ".join(sorted({text for _, text in reasons})) or waiting
+                description = " / ".join(sorted(descriptions)) or waiting
                 pieces.append(
                     f'<rect x="{start_x:.1f}" y="{y+2}" width="{max(0.0,end_x-start_x):.3f}" '
                     f'height="22" rx="3" fill="url(#waitHatch)">'
                     f'<title>{html.escape(description)} · {fmt_duration(end-start)}</title></rect>')
-                inline_description = " / ".join(sorted({
-                    text for reason, text in reasons
-                    if reason not in {"storyboard_dependency", "storyboard_candidate"}
-                }))
-                minimum_label_width = len(inline_description) * 7 + 8 if english else 75
-                if inline_description and end_x-start_x >= minimum_label_width:
-                    pieces.append(f'<text x="{(start_x+end_x)/2:.1f}" y="{y+17}" '
-                                  f'text-anchor="middle" class="small">{html.escape(inline_description)}</text>')
             for start, end in row["segments"]:
                 start_x, end_x = x(start), x(end)
                 total_row += end - start
